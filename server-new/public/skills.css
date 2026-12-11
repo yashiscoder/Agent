@@ -1,0 +1,68 @@
+/* Skills page (public/skills.js): reuses the Deployments page layout (deploy.css) */
+.sk-search { margin-bottom: 8px; }
+.sk-instr { min-height: 120px; line-height: 1.5; }
+.sk-templates { margin: 0; }
+.sk-agents { display: flex; flex-wrap: wrap; gap: 6px; }
+.sk-agent, .ad-skill { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px 4px 8px;
+  font-size: 12.5px; font-weight: 550; cursor: pointer; background: var(--panel); margin: 0; }
+.sk-agent:has(input:checked), .ad-skill:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+.sk-agent input, .ad-skill input { width: auto !important; min-height: 0; margin: 0; }
+.ad-skills-wrap { border-top: 1px solid var(--border); padding-top: 10px; margin-top: 4px; }
+.ad-skills-head { display: flex; align-items: baseline; gap: 8px; margin-bottom: 8px; font-size: 13px; }
+.ad-skills-head .muted { font-size: 12px; }
+.ad-skills { display: flex; flex-wrap: wrap; gap: 6px; max-height: 150px; overflow-y: auto; }
+/* v8: project view, every-agent skills, repository skills, suggestions */
+.sk-view { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 13px; font-weight: 600; }
+.sk-view select { min-width: 170px; }
+.dp-badge.sk-every { background: var(--accent); color: #fff; }
+.dp-badge.sk-proj { background: var(--accent-soft); color: var(--accent); }
+.dp-badge.sk-add { background: var(--success); color: #fff; }
+.dp-badge.sk-src-token { background: #b45309; color: #fff; }
+.dp-badge.sk-src-framework { background: var(--panel-3); }
+.dp-badge.sk-src-project { background: var(--accent-soft); color: var(--accent); }
+.sk-sug.have { opacity: .7; }
+.sk-scope { align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+.sk-every-switch { margin: 0 0 8px; white-space: nowrap; }
+.sk-hint { line-height: 1.45; }
+.sk-repo-body { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 520px; overflow: auto; font-size: 12.5px; line-height: 1.5;
+  background: var(--panel-2, var(--panel)); border: 1px solid var(--border); border-radius: 8px; padding: 12px; margin: 0; }
+.ad-skill.every { opacity: .85; cursor: default; }
+
+/* Setup flow options (Settings + Edit project) */
+.setup-flow { border: 0; padding: 0; margin: 6px 0 0; display: flex; flex-direction: column; gap: 6px; }
+.setup-flow.muted { opacity: .6; }
+.setup-flow .sf-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+.setup-flow .sf-sub { margin-left: 22px; }
+.setup-flow select { margin-left: 6px; }
+/* Confidence badge on a chat */
+.badge.conf { font-weight: 600; }
+.badge.conf.high { background: #dcfce7; color: #166534; }
+.badge.conf.medium { background: #fef3c7; color: #92400e; }
+.badge.conf.low { background: #fee2e2; color: #991b1b; }
+@media (prefers-color-scheme: dark) {
+  .badge.conf.high { background: #14532d; color: #bbf7d0; }
+  .badge.conf.medium { background: #78350f; color: #fde68a; }
+  .badge.conf.low { background: #7f1d1d; color: #fecaca; }
+}
+
+/* ---------- v3 aurora polish ---------- */
+.sk-agent, .ad-skill { transition: border-color .18s var(--ease), background .18s var(--ease), box-shadow .18s var(--ease); }
+.sk-agent:hover, .ad-skill:hover { border-color: color-mix(in srgb, var(--accent) 40%, var(--border)); background: var(--grad-brand-soft), var(--panel); }
+.sk-agent:has(input:checked), .ad-skill:has(input:checked) { border-color: color-mix(in srgb, var(--accent) 60%, transparent); background: var(--grad-brand-soft), var(--panel); box-shadow: 0 0 0 3px var(--ring); }
+.sk-agent input, .ad-skill input { accent-color: var(--accent); }
+.ad-skill.every:hover { background: var(--panel); border-color: var(--border); }
+.dp-badge.sk-every { background: var(--grad-brand); color: #fff; }
+.dp-badge.sk-proj, .dp-badge.sk-src-project { background: var(--accent-soft); color: var(--accent); }
+.dp-badge.sk-add { background: var(--success-soft); color: var(--success); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--success) 35%, transparent); }
+.dp-badge.sk-src-token { background: var(--warning-soft); color: var(--warning); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--warning) 35%, transparent); }
+.dp-badge.sk-src-framework { background: var(--panel-3); color: var(--text-2); }
+.sk-instr { font-family: var(--mono); font-size: 12.5px; border-radius: var(--radius-lg); }
+.sk-repo-body { font-family: var(--mono); border-radius: var(--radius-lg); background: var(--panel-2); }
+.badge.conf.high { background: var(--success-soft); color: var(--success); }
+.badge.conf.medium { background: var(--warning-soft); color: var(--warning); }
+.badge.conf.low { background: var(--danger-soft); color: var(--danger); }
+@media (prefers-color-scheme: dark) {
+  .badge.conf.high { background: var(--success-soft); color: var(--success); }
+  .badge.conf.medium { background: var(--warning-soft); color: var(--warning); }
+  .badge.conf.low { background: var(--danger-soft); color: var(--danger); }
+}

@@ -1,0 +1,178 @@
+/* Agents page (#/team): agent cards + details on the left; sub-agent flow and the test panel (tabs) on the right.
+   Uses the aurora tokens from style.css; dark mode comes from those tokens (prefers-color-scheme). */
+.ap-view .page-actions { display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; }
+.ap-proj { display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; font-weight: 600; }
+.ap-grid { display: grid; grid-template-columns: minmax(300px, .9fr) minmax(0, 1.5fr); gap: 18px; align-items: start; }
+@media (max-width: 1000px) { .ap-grid { grid-template-columns: minmax(0, 1fr); } }
+.ap-left { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.ap-right { min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+
+/* ---------- agent cards ---------- */
+.ap-list { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.ap-card { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 10px 12px; display: flex; flex-direction: column; gap: 7px;
+  box-shadow: var(--shadow-sm); cursor: pointer; transition: transform .18s var(--ease), box-shadow .18s var(--ease), border-color .18s var(--ease); min-width: 0; }
+.ap-card:hover { border-color: color-mix(in srgb, var(--accent) 35%, var(--border)); box-shadow: var(--shadow-md); }
+.ap-card:focus-visible { outline: none; box-shadow: 0 0 0 4px var(--ring); }
+.ap-card.on { background: var(--grad-brand-soft) padding-box, linear-gradient(var(--panel), var(--panel)) padding-box, var(--grad-brand) border-box; border: 1.5px solid transparent; box-shadow: var(--shadow-md); }
+.ap-head { display: flex; gap: 10px; align-items: center; min-width: 0; }
+.ap-head .grow { min-width: 0; flex: 1; }
+.ap-head b { display: block; font-family: var(--font-display); }
+.ap-one { display: block; color: var(--muted); font-size: 12px; line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ap-ico { width: 34px; height: 34px; flex-shrink: 0; display: grid; place-items: center; border-radius: 10px; background: var(--grad-brand-soft); font-size: 17px; }
+.ap-ico.big { width: 44px; height: 44px; font-size: 22px; border-radius: 12px; }
+.ap-card .wf-badges { display: flex; flex-wrap: wrap; gap: 4px; }
+.wf-badge.ap-unsaved { background: var(--warning-soft); color: var(--warning); }
+
+/* confidence badge */
+.ap-conf { flex-shrink: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 58px; padding: 3px 8px; border-radius: 10px; border: 1px solid transparent; line-height: 1.1; cursor: help; }
+.ap-conf b { font-family: var(--font-display); font-size: 15px; }
+.ap-conf small { font-size: 9.5px; text-transform: uppercase; letter-spacing: .04em; font-weight: 650; opacity: .85; }
+.ap-conf.good { background: var(--success-soft); color: var(--success); border-color: color-mix(in srgb, var(--success) 25%, transparent); }
+.ap-conf.mid { background: var(--warning-soft); color: var(--warning); border-color: color-mix(in srgb, var(--warning) 25%, transparent); }
+.ap-conf.bad { background: var(--danger-soft); color: var(--danger); border-color: color-mix(in srgb, var(--danger) 25%, transparent); }
+.ap-conf.none { background: var(--panel-3); color: var(--muted); }
+
+/* ---------- details ---------- */
+.ap-detail { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.ap-dhead { display: flex; gap: 12px; align-items: center; }
+.ap-dhead h2 { margin: 0; font-size: 17px; }
+.ap-desc { margin: 0; color: var(--text-2); line-height: 1.55; overflow-wrap: anywhere; }
+.ap-dl { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 8px 12px; margin: 0; font-size: 13px; }
+.ap-dl dt { color: var(--muted); font-weight: 600; font-size: 12.5px; }
+.ap-dl dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.ap-dl dd p { margin: 0; }
+@media (max-width: 520px) { .ap-dl { grid-template-columns: minmax(0, 1fr); gap: 2px; } .ap-dl dd { margin-bottom: 8px; } }
+.ad-chip.ap-chip { padding: 2px 10px; font-size: 12px; }
+.ad-chip.ap-chip:has(button) { padding-right: 4px; }
+.ap-confgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.ap-confgrid > div { background: var(--panel-2); border: 1px solid var(--border); border-radius: var(--radius); padding: 6px 8px; display: flex; flex-direction: column; min-width: 0; }
+.ap-confgrid span { font-size: 11px; color: var(--muted); font-weight: 600; }
+.ap-confgrid b { font-family: var(--font-display); font-size: 17px; }
+.ap-confgrid b.good { color: var(--success); } .ap-confgrid b.mid { color: var(--warning); } .ap-confgrid b.bad { color: var(--danger); }
+.ap-confgrid small { font-size: 11px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ap-actions { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
+
+/* ---------- right panel ---------- */
+.ap-tabs { margin: -6px -4px 0; }
+.ap-pane { min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.ap-pane[hidden] { display: none; }
+.ap-flowhead h2 { margin: 0 0 4px; font-size: 16px; }
+.ap-explain { margin: 0; padding: 10px 12px; border-radius: var(--radius); background: var(--grad-brand-soft); color: var(--text-2); font-size: 13px; line-height: 1.6; }
+
+/* flow: agent → step lanes (parallel sub-agents side by side) → combine */
+.ap-flow { display: flex; flex-direction: column; align-items: stretch; min-width: 0; }
+.ap-node { display: flex; gap: 10px; align-items: center; align-self: center; max-width: 100%; padding: 8px 14px; border-radius: var(--radius-lg); background: var(--panel); border: 1.5px solid transparent;
+  background: linear-gradient(var(--panel), var(--panel)) padding-box, var(--grad-brand) border-box; box-shadow: var(--shadow-md); }
+.ap-node small { display: block; color: var(--muted); font-size: 12px; }
+.ap-node.end { background: linear-gradient(var(--panel-2), var(--panel-2)) padding-box, var(--grad-brand) border-box; }
+.ap-arrow { align-self: center; width: 2px; height: 22px; background: var(--border-strong); position: relative; margin: 2px 0 6px; }
+.ap-arrow::after { content: ""; position: absolute; left: 50%; bottom: -5px; transform: translateX(-50%); border: 5px solid transparent; border-top: 6px solid var(--border-strong); border-bottom: 0; }
+.ap-step { border: 1px dashed var(--border-strong); border-radius: var(--radius-lg); padding: 10px; background: var(--panel-2); min-width: 0; }
+.ap-step > header { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; font-size: 12.5px; }
+.ap-step > header button { margin-left: auto; }
+.ap-stepno { font-weight: 700; font-family: var(--font-display); padding: 1px 9px; border-radius: 999px; background: var(--grad-brand); color: #fff; font-size: 12px; }
+.ap-lane { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; align-items: stretch; }
+.ap-sub { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 8px; display: flex; flex-direction: column; gap: 6px; box-shadow: var(--shadow-sm); min-width: 0; }
+.ap-sub input, .ap-sub textarea, .ap-sub select { width: 100%; min-width: 0; font-size: 12.5px; padding: 5px 8px; min-height: 30px; }
+.ap-sub textarea { resize: vertical; line-height: 1.45; }
+.ap-sub-top { display: flex; gap: 6px; align-items: center; }
+.ap-sub-name { font-weight: 650; }
+.ap-x { flex-shrink: 0; height: 28px; width: 28px; padding: 0; border-radius: 8px; background: transparent; border-color: transparent; color: var(--muted); }
+.ap-x:hover { background: var(--danger-soft) !important; color: var(--danger); border-color: transparent !important; }
+.ap-mini { display: flex; flex-direction: column; gap: 2px; font-size: 11.5px; font-weight: 600; color: var(--muted); }
+.ap-sub-skills { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.ap-sub-skills .ap-addskill { width: auto; max-width: 100%; flex: 1 1 120px; color: var(--accent); font-weight: 600; }
+.ap-sub-move { display: flex; gap: 6px; margin-top: auto; }
+.ap-sub-move button { flex: 1; height: 26px; padding: 0 6px; }
+.ap-add { min-height: 64px; height: auto; border: 1.5px dashed var(--border-strong); background: transparent; color: var(--accent); border-radius: var(--radius); }
+.ap-add:hover { background: var(--grad-brand-soft) !important; }
+.ap-addstep-wrap { display: flex; justify-content: center; margin-top: 8px; }
+
+.ap-savebar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 8px 10px; border-radius: var(--radius); border: 1px solid var(--border); background: var(--panel-2); position: sticky; bottom: 8px; }
+.ap-savebar .grow { flex: 1; }
+.ap-savebar.dirty { border-color: color-mix(in srgb, var(--warning) 45%, var(--border)); background: var(--warning-soft); }
+.ap-savestate { font-weight: 650; font-size: 12.5px; }
+.ap-savebar.dirty .ap-savestate { color: var(--warning); }
+.small-note { font-size: 12px; }
+
+/* ---------- test ---------- */
+.ap-test h2 { margin: 0; }
+.ap-test .hint { margin: 0; }
+.ap-test textarea { width: 100%; font-family: var(--mono); font-size: 12.5px; }
+.ap-test .row { display: flex; gap: 10px; flex-wrap: wrap; }
+.ap-test .row .grow { flex: 1 1 200px; min-width: 0; }
+.ap-test select { max-width: 100%; }
+.ap-read { align-self: flex-end; }
+.ap-score { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: var(--radius-lg); background: var(--grad-brand-soft); }
+.ap-score b { font-family: var(--font-display); font-size: 30px; line-height: 1; }
+.ap-score span { color: var(--muted); font-size: 12.5px; }
+.ap-score.good b { color: var(--success); } .ap-score.mid b { color: var(--warning); } .ap-score.bad b { color: var(--danger); }
+.ap-test h3 { margin: 6px 0 0; font-size: 14px; display: flex; gap: 8px; align-items: center; }
+.ap-tablewrap { overflow-x: auto; max-width: 100%; }
+.ap-skills { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.ap-skills th, .ap-skills td { text-align: left; padding: 6px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.ap-skills td small { display: block; color: var(--muted); margin-top: 2px; }
+.ap-skills tr.miss td { color: var(--danger); }
+.ap-bar { display: inline-block; width: 64px; height: 6px; border-radius: 99px; background: var(--panel-3); overflow: hidden; vertical-align: middle; margin-right: 4px; }
+.ap-bar i { display: block; height: 100%; border-radius: inherit; }
+.ap-bar.good i { background: var(--success); } .ap-bar.mid i { background: var(--warning); } .ap-bar.bad i { background: var(--danger); }
+.ad-chip.ok { color: var(--success); } .ad-chip.no { color: var(--danger); }
+.ap-answer pre, .ap-cmd pre { white-space: pre-wrap; word-break: break-word; max-height: 360px; overflow: auto; font-size: 12px; background: var(--log-bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px; margin: 6px 0 0; }
+.ap-cmd { display: flex; flex-direction: column; gap: 4px; padding: 10px; border: 1px dashed var(--border-strong); border-radius: var(--radius); }
+.ap-cmd-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.ap-cmd pre { font-family: var(--mono); max-height: 160px; margin: 0; }
+.ap-cmd small { color: var(--muted); font-size: 11.5px; overflow-wrap: anywhere; }
+
+/* details opened under the selected card */
+.ap-list .ap-detail { margin: -2px 0 6px 12px; border-left: 3px solid var(--accent); border-radius: 0 var(--radius-lg) var(--radius-lg) 0; }
+@media (max-width: 520px) { .ap-list .ap-detail { margin-left: 6px; } }
+
+/* agent dialog (workflows.js) sub-agent cards: kept for the dialog */
+.ad-subs { display: flex; flex-direction: column; gap: 8px; }
+.ad-sub-card { border: 1px solid var(--border); border-radius: var(--radius); padding: 10px; display: flex; flex-direction: column; gap: 6px; background: var(--panel-2); }
+.ad-sub-card .row { display: flex; gap: 6px; align-items: center; }
+.ad-sub-card .row input { flex: 1; min-width: 0; }
+
+.ap-eff { margin: 8px 0 0; font-size: 13px; padding: 8px 10px; border-radius: var(--radius); background: var(--grad-brand-soft); }
+
+/* sub-agents: compact cards in the flow, edited in a modal */
+.ap-sub-card { padding: 0; gap: 0; overflow: hidden; }
+.ap-sub-open { all: unset; box-sizing: border-box; display: flex; flex-direction: column; gap: 4px; padding: 10px 12px 8px; cursor: pointer; min-width: 0; }
+.ap-sub-open:hover { background: var(--grad-brand-soft); }
+.ap-sub-open:focus-visible { box-shadow: inset 0 0 0 2px var(--ring); }
+.ap-sub-t { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.ap-sub-t b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ap-sub-edit { margin-left: auto; color: var(--muted); font-size: 13px; }
+.ap-sub-open:hover .ap-sub-edit { color: var(--accent); }
+.ap-sub-open small { font-size: 12px; line-height: 1.45; color: var(--text-2); }
+.ap-sub-open small.muted { color: var(--muted); }
+.ap-sub-tags { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 2px; }
+.ap-tag { font-size: 11px; padding: 1px 7px; border-radius: 999px; background: var(--panel-3); color: var(--text-2); border: 1px solid var(--border); }
+.ap-sub-card .ap-sub-move { padding: 6px 8px 8px; border-top: 1px solid var(--border); margin-top: 0; }
+.ap-sub-card .ap-sub-move .ap-x { flex: 0 0 34px; }
+.ap-sub-dlg { width: min(560px, calc(100vw - 32px)); padding: 0; border: 1px solid var(--border); border-radius: var(--radius-xl); background: var(--panel); color: var(--text); box-shadow: var(--shadow-lg); }
+.ap-sub-dlg::backdrop { background: rgba(8, 12, 20, .45); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+.ap-sub-dlg[open] { animation: ap-dlg-in .18s var(--ease); }
+@keyframes ap-dlg-in { from { opacity: 0; transform: translateY(8px) scale(.985); } to { opacity: 1; transform: none; } }
+.ap-sub-form { display: flex; flex-direction: column; gap: 12px; padding: 18px 20px; }
+.ap-sub-form label { display: flex; flex-direction: column; gap: 5px; font-weight: 600; font-size: 12.5px; }
+.ap-sub-form input, .ap-sub-form textarea, .ap-sub-form select { width: 100%; font-weight: 400; }
+.ap-sub-dlg-head { display: flex; align-items: flex-start; gap: 10px; }
+.ap-sub-dlg-head h2 { margin: 2px 0 0; font-size: 17px; }
+.ap-sub-skills-field { display: flex; flex-direction: column; gap: 6px; }
+.ap-sub-skills-field .field-label { font-weight: 600; font-size: 12.5px; }
+.ap-sub-dlg-foot { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding-top: 4px; border-top: 1px solid var(--border); padding-top: 12px; }
+.ap-sub-dlg-foot .grow { flex: 1; }
+.danger-text { color: var(--danger); }
+@media (prefers-reduced-motion: reduce) { .ap-sub-dlg[open] { animation: none; } }
+
+/* shorter agent cards; the details live in the Overview tab on the right */
+.ap-card { padding: 8px 11px; gap: 5px; }
+.ap-card .ap-head { gap: 8px; }
+.ap-card .ap-ico { width: 28px; height: 28px; font-size: 15px; border-radius: 8px; }
+.ap-card .ap-head b { font-size: 13.5px; }
+.ap-card .ap-one { font-size: 11.5px; }
+.ap-card .wf-badges.ap-short .wf-badge { font-size: 10.5px; padding: 1px 7px; }
+.ap-list { gap: 6px; }
+.ap-right .ap-detail[hidden] { display: none; }
+.ap-right .ap-detail { padding: 4px 2px 2px; }

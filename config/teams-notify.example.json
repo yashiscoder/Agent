@@ -1,0 +1,10 @@
+{
+  "_comment": "Teams targets for pr-teams-notify. Copy to config/teams-notify.json (git-ignored) and fill in. Webhook URLs come ONLY from the environment variable named by webhook_url_env — never store the URL here. chat_url is the fallback deep-link (opens a 1:1 chat with the message prefilled for the user to send).",
+  "developers": {
+    "DeveloperName": {
+      "email": "developer@yourcompany.com",
+      "webhook_url_env": "TEAMS_WEBHOOK_DEVELOPER",
+      "chat_url": "https://teams.microsoft.com/l/chat/0/0?users=developer@yourcompany.com"
+    }
+  }
+}

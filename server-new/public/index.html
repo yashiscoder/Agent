@@ -1,0 +1,832 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AGENTOVIX .NET</title>
+  <meta name="description" content="AGENTOVIX: The Autonomous Software Factory. AI agent workflows from ticket to pull request">
+  <link rel="icon" type="image/svg+xml" href="/logo.svg">
+  <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/diff.css">
+  <link rel="stylesheet" href="/git-ui.css">
+  <link rel="stylesheet" href="/tokens.css">
+  <link rel="stylesheet" href="/flowcanvas.css">
+  <link rel="stylesheet" href="/flowbuilder.css">
+  <link rel="stylesheet" href="/workflows.css">
+  <link rel="stylesheet" href="/deploy.css">
+  <link rel="stylesheet" href="/skills.css">
+  <link rel="stylesheet" href="/memory.css">
+  <link rel="stylesheet" href="/agents-page.css">
+  <link rel="stylesheet" href="/overview.css">
+  <link rel="stylesheet" href="/theme.css">
+</head>
+<body>
+  <nav class="rail" id="rail" aria-label="Main">
+    <a class="rail-logo" href="#/dashboard" title="AGENTOVIX: dashboard" aria-label="AGENTOVIX: dashboard"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" class="logo-bg"/><g class="mark"><path class="mk-hex" d="M16 4.8 25.7 10.4v11.2L16 27.2 6.3 21.6V10.4z"/><path d="M11.2 21.4 16 10.6l4.8 10.8M13.4 16.9h5.2"/><circle cx="16" cy="10.6" r="2"/><circle cx="11.2" cy="21.4" r="1.6"/><circle cx="20.8" cy="21.4" r="1.6"/></g></svg></a>
+    <!-- Application level (no project picked in the top-left switcher) -->
+    <div class="rail-group" data-scope="app">
+      <a href="#/dashboard" data-nav="dashboard" title="Dashboard"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.8"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.8"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.8"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.8"/></svg><span class="rail-label">Dashboard</span></a>
+      <a href="#/team" data-nav="team" title="Agents"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.2a4.5 4.5 0 0 1 5.5 4.3"/></svg><span class="rail-label">Agents</span></a>
+      <a href="#/skills" data-nav="skills" title="Skills"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 3a3.5 3.5 0 0 0-3.4 4.3A3.5 3.5 0 0 0 4 13.6 3.5 3.5 0 0 0 8 19.9V21h3V4.2A3.5 3.5 0 0 0 9.5 3z"/><path d="M14.5 3a3.5 3.5 0 0 1 3.4 4.3A3.5 3.5 0 0 1 20 13.6a3.5 3.5 0 0 1-4 6.3V21h-3V4.2A3.5 3.5 0 0 1 14.5 3z"/></svg><span class="rail-label">Skills</span></a>
+      <a href="#/workflows" data-nav="workflows" title="Workflows"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="6" height="6" rx="1.5"/><rect x="15" y="14" width="6" height="6" rx="1.5"/><path d="M9 7h3a2 2 0 0 1 2 2v6a2 2 0 0 0 2 2"/></svg><span class="rail-label">Workflows</span></a>
+      <a href="#/memory" data-nav="memory" title="Memory"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/><path d="M9 8h6"/></svg><span class="rail-label">Memory</span></a>
+      <a href="#/usage" data-nav="usage" title="Usage"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M10 20V5M16 20v-6M3 20h18"/></svg><span class="rail-label">Usage</span></a>
+    </div>
+    <!-- Project level (a project picked in the top-left switcher): everything shows that project only -->
+    <div class="rail-group" data-scope="project">
+      <a href="#/overview" data-nav="overview" title="Overview"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-5h4v5"/></svg><span class="rail-label">Overview</span></a>
+      <a href="#/chats" data-nav="chats" title="Chats"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg><span class="rail-label">Chats</span></a>
+      <a href="#/tickets" data-nav="tickets" title="Tickets"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16a1 1 0 0 1 1 1v3a2 2 0 0 0 0 4v3a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-3a2 2 0 0 0 0-4V7a1 1 0 0 1 1-1z"/><path d="M14 6v12" stroke-dasharray="2 2.5"/></svg><span class="rail-label">Tickets</span></a>
+      <a href="#/agents" data-nav="agents" title="Live agents"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><span class="rail-label">Live agents</span> <span class="count hidden" id="agentCount"></span></a>
+      <a href="#/deployments" data-nav="deployments" title="Deploy"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15l-3-3a20 20 0 0 1 8-9c2 0 4 2 4 4a20 20 0 0 1-9 8z"/><path d="M9 12H5l2-4h4M12 15v4l4-2v-4"/><path d="M6 18c-1 1-2 3-2 3s2-1 3-2"/></svg><span class="rail-label">Deploy</span></a>
+    </div>
+    <span class="spacer"></span>
+    <div class="rail-group">
+      <a href="#/settings" data-nav="settings" title="Settings"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg><span class="rail-label">Settings</span></a>
+    </div>
+  </nav>
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <svg class="logo" id="brandLogo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" class="logo-bg"/>
+        <g class="mark"><path class="mk-hex" d="M16 4.8 25.7 10.4v11.2L16 27.2 6.3 21.6V10.4z"/><path d="M11.2 21.4 16 10.6l4.8 10.8M13.4 16.9h5.2"/><circle cx="16" cy="10.6" r="2"/><circle cx="11.2" cy="21.4" r="1.6"/><circle cx="20.8" cy="21.4" r="1.6"/></g></svg>
+      <div><div class="brand-name">AGENTOVIX</div><div class="brand-sub">The Autonomous Software Factory</div></div>
+    </div>
+    <div class="proj-switch hidden" id="projSwitchBox">
+      <span class="dot" id="projectDot"></span>
+      <select id="projectSwitch" title="Show chats of one project"></select>
+      <a href="#/projects" class="icon-btn" title="Manage projects"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg></a>
+    </div>
+    <div class="side-label"><span>Chats</span><span class="muted" id="chatCount"></span></div>
+    <div class="search-wrap"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="runSearch" class="search" type="search" placeholder="Search chats"></div>
+    <div class="chips" id="statusChips">
+      <button class="chip active" data-status="">All</button>
+      <button class="chip chip-need" data-status="needs" title="Chats where Claude or an agent waits for your answer">Needs you</button>
+      <button class="chip" data-status="running">Running</button>
+      <button class="chip" data-status="waiting">Waiting</button>
+      <button class="chip" data-status="pending">Pending</button>
+      <button class="chip" data-status="failed">Failed</button>
+    </div>
+    <ul id="runList" class="run-list"></ul>
+    <div id="runListEmpty" class="empty small hidden">No chats yet. Start with a new story or a ticket.</div>
+    <a href="#/settings" class="sec-status" id="secStatus" title="How secrets are stored"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Secrets encrypted</span></a>
+  </aside>
+
+  <main>
+    <nav class="topnav">
+      <button type="button" class="icon-btn side-toggle" id="sideToggle" title="Show chats" aria-label="Show chats" aria-controls="sidebar" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      <a class="top-brand" href="#/dashboard" title="AGENTOVIX: dashboard">
+        <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" class="logo-bg"/><g class="mark"><path class="mk-hex" d="M16 4.8 25.7 10.4v11.2L16 27.2 6.3 21.6V10.4z"/><path d="M11.2 21.4 16 10.6l4.8 10.8M13.4 16.9h5.2"/><circle cx="16" cy="10.6" r="2"/><circle cx="11.2" cy="21.4" r="1.6"/><circle cx="20.8" cy="21.4" r="1.6"/></g></svg>
+        <span class="top-brand-text"><span class="top-brand-name">AGENTOVIX</span><span class="top-brand-tag">The Autonomous Software Factory · .NET</span></span>
+      </a>
+      <span class="top-sep first" aria-hidden="true">/</span>
+      <div class="pswitch" id="pSwitch">
+        <button type="button" class="pswitch-btn" id="pSwitchBtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="pSwitchMenu" title="Switch project">
+          <span class="pswitch-dot" id="pSwitchDot" aria-hidden="true"></span>
+          <span class="pswitch-txt"><small id="pSwitchKicker">Project</small><b id="pSwitchName"></b></span>
+          <svg class="ico pswitch-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
+        </button>
+        <div class="pswitch-menu hidden" id="pSwitchMenu" role="listbox" aria-label="Projects"></div>
+      </div>
+      <span class="top-sep" aria-hidden="true">/</span>
+      <h1 class="top-title" id="topTitle"></h1>
+      <!-- Global search: pages, projects and chats -->
+      <div class="top-search" id="topSearch" role="search">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="topSearchInput" type="search" placeholder="Navigate. Find pages, projects, chats and more." autocomplete="off" spellcheck="false"
+          aria-label="Search pages, projects and chats" aria-controls="topSearchMenu" aria-expanded="false" role="combobox" aria-autocomplete="list">
+        <kbd class="top-search-kbd" aria-hidden="true">/</kbd>
+        <div class="top-search-menu hidden" id="topSearchMenu" role="listbox" aria-label="Results"></div>
+      </div>
+      <span class="spacer"></span>
+      <span class="stream-state hidden" id="streamState" role="status" aria-live="polite"><span class="mini-spin"></span> Reconnecting…</span>
+      <span class="totals" id="navTotals" title="All chats"></span>
+    </nav>
+
+    <!-- ===== New story ===== -->
+    <section id="view-new" class="view">
+      <div class="narrow"><div class="page-head"><div><h1>New story</h1></div></div></div>
+      <div class="card narrow">
+        <form id="storyForm">
+          <label>User story
+            <textarea name="story" rows="10" required placeholder="As a user, I want to … so that …&#10;&#10;Acceptance criteria:&#10;- …"></textarea>
+            <span class="hint" id="storyTip">Tip: press Ctrl+Enter to start.</span>
+          </label>
+          <!-- The chat runs in the project folder; this row only shows for a #/new?path=<sub-folder> link. -->
+          <div class="row hidden" id="storyProjRow">
+            <label>Project
+              <select name="projectId" id="storyProject" required></select>
+            </label>
+            <label class="grow2">Folder <span class="muted" id="repoHint">(the project folder, or a sub-folder of it)</span>
+              <input name="repoPath" id="repoPath" list="recentRepos" required>
+            </label>
+          </div>
+          <datalist id="recentRepos"></datalist>
+          <!-- Every prompt runs as "Develop" with the project's mode; the server optimizes it into a plan first. -->
+          <div class="field hidden"><span class="field-label" id="storyActionsLabel">What should Claude do?</span>
+          <div class="seg" id="storyActions" role="radiogroup" aria-labelledby="storyActionsLabel"></div>
+            <span class="hint action-hint" id="storyActionHint"></span>
+          </div>
+          <div class="row hidden" id="storyModeRow" aria-hidden="true">
+            <label class="hidden">Mode
+              <select name="mode" id="modeSelect">
+                <option value="direct">Direct implementation</option>
+                <option value="workflow">Story-to-Code workflow</option><option value="flow">Multi-agent flow</option>
+              </select>
+            </label>
+            <label>Permissions
+              <select name="permissionMode" class="perm-select"></select>
+            </label>
+            <label>Model <span class="muted">(optional)</span>
+              <input name="model" id="modelInput" placeholder="default" list="modelList">
+              <datalist id="modelList"><option value="opus"><option value="sonnet"><option value="haiku"></datalist>
+            </label>
+          </div>
+          <p class="hint perm-hint hidden"></p>
+          <fieldset class="flow-opts hidden story-flow-off"></fieldset>
+          <p class="hint opt-default-hint">🪄 Every prompt is turned into an optimized plan before the agents start. Prompts that start with a skill (<code>/name</code>) or a question are sent as typed.</p>
+          <div class="form-actions">
+            <button type="button" class="secondary hidden" id="optimizeBtn" title="Clean up and compress the story, then review it as a plan before any agent starts (one cheap call)"><span aria-hidden="true">🪄</span> Optimize &amp; review</button>
+            <button class="primary" type="submit">Start implementation</button>
+            <label class="check"><input type="checkbox" name="pending"> Save as pending (start later)</label>
+          </div>
+        </form>
+      </div>
+      <div id="planCard" class="card narrow plan-card hidden" aria-live="polite"></div>
+    </section>
+
+    <!-- ===== Chat / run ===== -->
+    <section id="view-run" class="view hidden">
+      <header class="run-header card">
+        <div class="run-title-row">
+          <div class="grow">
+            <h2 id="runTitle"></h2>
+            <div class="meta" id="runMeta"></div>
+          </div>
+          <div class="actions">
+            <span id="pendingStart" class="hidden">
+              <select id="startPerm" class="perm-select" title="Permission mode"></select>
+              <button id="startBtn" class="primary">Start</button>
+            </span>
+            <button id="continueBtn" class="primary hidden">Continue</button>
+            <button id="retryBtn" class="ghost hidden" title="Run the current agent again from scratch">↻ Retry agent</button>
+            <button id="detailsBtn" class="ghost small" type="button" title="Show or hide the agent flow and setup summary" aria-expanded="true">Hide flow</button>
+            <button id="deployBtn" class="ghost" type="button" title="Deploy what this chat made (FTP, GitHub Actions, …)">🚀 Deploy</button>
+            <button id="stopBtn" class="danger">Stop</button>
+            <button id="deleteBtn" class="icon-btn" title="Delete this chat"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>
+          </div>
+        </div>
+        <div class="setup-banner hidden" id="setupBanner">
+          <div class="loader" aria-hidden="true"><span class="ring"></span><svg class="core" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16M6.3 6.3l11.4 11.4M17.7 6.3 6.3 17.7"/></svg></div>
+          <div class="grow"><div class="sb-title" id="sbTitle"></div><div class="sb-sub muted" id="sbSub"></div>
+            <div class="sb-steps" id="sbSteps"></div></div>
+        </div>
+        <div class="tree-wrap hidden" id="treeWrap">
+          <div class="tree-head"><span class="muted" id="treeHint">Click a step to open its log · drag to move · Ctrl + wheel to zoom</span><button class="ghost small hidden" id="clearFilter">Show all agents</button></div>
+          <div id="flowBar" role="group" aria-label="Workflow of this chat"></div>
+        </div>
+      </header>
+
+      <div class="tabs" id="runTabs">
+        <button class="tab" data-tab="overview" title="Who is working on what right now, step by step">Overview</button>
+        <button class="tab active" data-tab="log">Live log</button>
+        <button class="tab" data-tab="changes">Changes</button>
+        <button class="tab hidden" data-tab="tech" id="techTabBtn">Tech stack</button>
+        <button class="tab" data-tab="story">Story</button>
+        <button class="tab" data-tab="report" title="What this chat completed: agents, changes, tests, lessons">Report</button>
+        <button class="tab hidden" data-tab="dev" id="devTabBtn" title="Developer options: the exact Claude commands and sub-agent calls">Developer</button>
+        <span class="spacer"></span>
+        <span class="log-tools" id="logTools">
+          <select id="logFilter" title="What to show">
+            <option value="all">Everything</option>
+            <option value="messages">Messages only</option>
+            <option value="tools">Tool calls only</option>
+          </select>
+          <label class="check"><input type="checkbox" id="autoScroll" checked> Auto-scroll</label>
+          <button class="ghost" id="copyLogBtn">Copy log</button>
+        </span>
+      </div>
+
+      <div id="tab-log" class="tabpane">
+        <div class="agent-bar hidden" id="agentBar" role="tablist" aria-label="Show the log of one agent"></div>
+        <div id="log" class="log" role="log" aria-live="off"></div>
+        <div class="needs-banner hidden" id="needsBanner" role="status" aria-live="polite">
+          <span class="nb-ico" aria-hidden="true">?</span>
+          <div class="grow"><div class="nb-title" id="nbTitle"></div><div class="nb-sub" id="nbSub"></div></div>
+          <button type="button" class="small" id="nbJump">Jump to question</button>
+        </div>
+        <form id="replyForm" class="reply">
+          <div class="reply-main">
+            <textarea id="replyText" rows="2" placeholder="Reply to Claude…" aria-label="Reply"></textarea>
+          </div>
+          <div class="reply-side">
+            <select id="replyTarget" class="hidden" title="Which agent receives this reply" aria-label="Which agent receives this reply"></select>
+            <span class="icon-select" title="Permission mode for this reply"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><select id="replyPerm" class="perm-select" title="Permission mode for this reply" aria-label="Permission mode for this reply"></select></span>
+            <button class="primary icon-btn reply-send" type="submit" id="replyBtn" title="Send (Ctrl+Enter)" aria-label="Send"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </div>
+        </form>
+      </div>
+      <div id="tab-changes" class="tabpane hidden">
+        <div id="gitRunBox" class="git-run-box hidden"></div>
+        <div class="pane-toolbar">
+          <div class="segmented" id="changesScope" role="tablist" aria-label="Which changes">
+            <button type="button" role="tab" data-scope="chat" class="on" aria-selected="true">This chat</button>
+            <button type="button" role="tab" data-scope="worktree" aria-selected="false">Working tree vs HEAD</button>
+            <button type="button" role="tab" data-scope="turns" aria-selected="false">By message</button>
+          </div>
+          <span class="muted" id="changesInfo"></span>
+          <span class="spacer"></span>
+          <button class="secondary small" id="refreshChanges">Refresh</button>
+        </div>
+        <div id="changes"></div>
+      </div>
+      <div id="tab-tech" class="tabpane hidden"><div id="techPane"></div></div>
+      <div id="tab-overview" class="tabpane hidden">
+        <section class="ov-usage" aria-label="Tokens and time"><h3>Tokens &amp; time</h3><div class="stats" id="runStats"></div></section>
+        <section class="ov-usage" aria-label="Chat details"><h3>Details</h3><div class="ov-info" id="runInfo"></div></section>
+        <div id="overviewPane" class="ov"></div>
+      </div>
+      <div id="tab-report" class="tabpane hidden"><div id="reportPane" class="rp"></div></div>
+      <div id="tab-dev" class="tabpane hidden"><div id="devPane" class="dev-pane"></div></div>
+      <div id="tab-story" class="tabpane hidden"><div class="story-cols" id="storyCols">
+        <div class="card story-col"><div class="story-col-head hidden" id="storyOptHead"></div><pre id="storyText" class="story"></pre></div>
+        <div class="card story-col story-orig hidden" id="storyOrigCol"><div class="story-col-head" id="storyOrigHead"></div><pre id="storyOrig" class="story"></pre></div>
+      </div></div>
+      <!-- Log of one step, opened by clicking a node on the canvas -->
+      <aside class="node-drawer hidden" id="nodeDrawer" aria-labelledby="ndTitle" role="complementary">
+        <div class="nd-head">
+          <span class="nd-ico" id="ndIcon" aria-hidden="true"></span>
+          <div class="nd-titles"><h3 id="ndTitle"></h3><div class="nd-status" id="ndStatus"></div></div>
+          <button type="button" class="icon-btn" id="ndClose" title="Close (Esc)" aria-label="Close the log panel"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        </div>
+        <div class="nd-runs" id="ndRuns" role="tablist" aria-label="Runs of this step"></div>
+        <div class="nd-facts" id="ndFacts"></div>
+        <div class="nd-actions" id="ndActions"></div>
+        <div class="nd-log-head"><b>Log</b><span class="muted" id="ndCount"></span><span class="spacer"></span><label class="check small"><input type="checkbox" id="ndFollow" checked> Follow</label></div>
+        <div class="log nd-log" id="ndLog" aria-live="off" tabindex="0"></div>
+      </aside>
+    </section>
+
+    <!-- ===== Tickets (any connected ticket system) ===== -->
+    <section id="view-tickets" class="view hidden">
+      <div class="page-head"><div><h1>Tickets</h1></div></div>
+      <div class="card">
+        <div class="card-head">
+          <h2 id="ticketsTitle">Tickets</h2>
+          <div class="toolbar">
+            <select id="ticketProject" title="Project: its ticket source is used"></select>
+            <input id="ticketSearch" type="search" placeholder="Type to filter" aria-label="Filter loaded tickets">
+            <select id="ticketFilter" title="Which tickets"></select>
+            <button class="primary" id="fetchTickets">Fetch tickets</button>
+          </div>
+        </div>
+        <div id="ticketsNotice"></div>
+        <table class="table hidden" id="ticketTable">
+          <thead><tr><th class="sel-col"><input type="checkbox" id="ticketAll" title="Select all on this page" aria-label="Select all tickets on this page"></th><th>Ticket</th><th>Summary</th><th>Status</th><th>Updated</th><th></th></tr></thead>
+          <tbody id="ticketRows"></tbody>
+        </table>
+        <div class="pager hidden" id="ticketPager">
+          <button class="ghost" id="prevPage">← Prev</button><span id="pageLabel"></span><button class="ghost" id="nextPage">Next →</button>
+        </div>
+        <div class="batch-bar hidden" id="batchBar" role="region" aria-label="Selected tickets">
+          <span class="bb-count" id="batchCount"></span>
+          <span class="bb-keys" id="batchKeys"></span>
+          <button type="button" class="ghost small" id="batchClear">Clear</button>
+          <span class="spacer"></span>
+          <button type="button" class="primary" id="batchStart">Start selected →</button>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ===== Workflows (visual editor, public/workflows.js) ===== -->
+    <section id="view-workflows" class="view hidden wf-view"></section>
+    <section id="view-deployments" class="view hidden dp-view"></section>
+    <section id="view-skills" class="view hidden dp-view"></section>
+    <section id="view-memory" class="view hidden dp-view"></section>
+    <section id="view-team" class="view hidden ap-view"></section>
+
+    <!-- ===== Project overview (project level) ===== -->
+    <section id="view-overview" class="view hidden"></section>
+
+    <!-- ===== Live agents ===== -->
+    <section id="view-agents" class="view hidden">
+      <div class="page-head"><div><h1>Live agents</h1></div></div>
+      <div class="tiles" id="agentTiles"></div>
+      <div id="batchPanel"></div>
+      <div class="card">
+        <div class="card-head"><h2>Chats</h2>
+          <label class="check"><input type="checkbox" id="agentsActiveOnly" checked> Only active chats (working or waiting for you)</label></div>
+        <div id="agentForest"></div>
+      </div>
+      <dialog id="liveFlowDlg" class="live-flow-dlg" aria-labelledby="lfTitle">
+        <div class="lf-head"><div class="grow"><h2 id="lfTitle"></h2><div class="lf-meta" id="lfMeta"></div></div>
+          <a class="secondary-link" id="lfOpen" href="#">Open chat ↗</a>
+          <button type="button" class="icon-btn" id="lfClose" title="Close" aria-label="Close">✕</button></div>
+        <div id="lfFlow" class="lf-flow"></div>
+      </dialog>
+    </section>
+
+    <!-- ===== Usage ===== -->
+    <section id="view-usage" class="view hidden">
+      <div class="page-head"><div><h1>Usage</h1></div></div>
+      <div class="card claude-plan" id="claudePlanCard" aria-live="polite"></div>
+      <div class="card tel-filters" id="telFilters">
+        <div class="tel-frow">
+          <div class="segmented small tel-range" id="telRange" role="group" aria-label="Date range">
+            <button type="button" data-range="today">Today</button><button type="button" data-range="7d">7 days</button><button type="button" data-range="30d" class="on">30 days</button><button type="button" data-range="month">This month</button><button type="button" data-range="all">All</button><button type="button" data-range="custom">Custom</button>
+          </div>
+          <span class="tel-custom hidden" id="telCustom"><input type="date" id="telFrom" aria-label="From"> <span class="muted">to</span> <input type="date" id="telTo" aria-label="To"></span>
+        </div>
+        <div class="tel-frow">
+          <label class="tel-sel">Project <select id="telProject"><option value="">All projects</option></select></label>
+          <label class="tel-sel">User <select id="telUser"><option value="">All users</option></select></label>
+          <span id="telChatChip"></span>
+          <span class="spacer"></span>
+          <span class="muted tel-status" id="telStatus" aria-live="polite"></span>
+          <button type="button" class="secondary small" id="telRefresh">↻ Refresh</button>
+          <a class="tel-csv" id="telCsv" href="/api/telemetry.csv" download>Export CSV</a>
+        </div>
+      </div>
+      <div id="telBody">
+        <div class="tiles tel-tiles" id="telTiles"></div>
+      </div>
+      <div class="card tel-eff hidden" id="telEffCard">
+        <div class="card-head"><h2>Time saved with AI</h2><label class="tel-sel">Show by <select id="telEffBy"><option value="byAgent">Agent</option><option value="byWorkflow">Workflow</option><option value="byChat">Chat / ticket</option><option value="byUser">User</option><option value="byProject">Project</option><option value="byDay">Day</option></select></label></div>
+        <div class="eff-top" id="telEffTiles"></div>
+        <div class="eff-list-wrap"><table class="eff-table" id="telEffTable"></table></div>
+        <div id="telEffHint"></div>
+      </div>
+      <div class="savings hidden" id="savingsBox"></div>
+      <div class="card tel-chart-card" id="telChartCard">
+        <div class="card-head"><h2>Tokens per day</h2><span class="muted" id="telChartSub"></span></div>
+        <div class="tel-chart" id="telChart"></div>
+      </div>
+      <div class="card tel-break" id="telBreakCard">
+        <div class="tabs tel-tabs" id="telTabs" role="tablist" aria-label="Breakdown"></div>
+        <div class="tel-tablewrap" id="telTableWrap"></div>
+      </div>
+      <!-- Legacy targets still written by app.js renderUsage(); kept hidden so it does not fail. -->
+      <div class="hidden" aria-hidden="true">
+        <div id="usageTiles"></div><span id="usageScope"></span>
+        <div id="usageByProjectCard"><table><tbody id="projectUsageRows"></tbody></table></div>
+        <table><tbody id="usageRows"></tbody></table><table><tbody id="agentUsageRows"></tbody></table>
+      </div>
+    </section>
+
+    <!-- ===== Projects ===== -->
+    <section id="view-projects" class="view hidden">
+<div class="page-head"><div><a class="back-link hidden" id="psBack" href="#/dashboard">← Dashboard</a><h1 id="projectsH1">Dashboard</h1><p id="projectsSub" class="hidden"></p></div><div class="page-actions"><button class="primary" id="newProjectBtn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> New project</button></div></div>
+      <div class="project-grid" id="projectGrid"></div>
+      <div class="card project-settings hidden" id="projectSettings">
+        <div class="card-head"><h2 id="psTitle">Project settings</h2></div>
+        <div class="tabs ps-tabs" role="tablist" aria-label="Project settings">
+          <button type="button" class="tab active" role="tab" id="psTab-tickets" data-pstab="tickets" aria-selected="true">Ticket connection</button>
+          <button type="button" class="tab" role="tab" id="psTab-prs" data-pstab="prs" aria-selected="false">Pull request watcher</button>
+        </div>
+      <div class="ps-pane" id="pollCard" data-pspane="tickets" role="tabpanel" aria-labelledby="psTab-tickets">
+        <div class="card-head"><h3>Ticket polling and ticket updates</h3><span class="badge" id="pollBadge">Off</span></div>
+        <form id="pollForm" class="poll-form">
+          <div class="row">
+            <label class="check"><input type="checkbox" name="enabled"> <b>Polling on</b></label>
+            <label>Check every <input type="number" name="intervalSec" min="15" max="3600" step="5" style="width:90px"> seconds</label>
+            <label>Tickets at the same time <select name="maxParallel"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+          </div>
+          <div class="row">
+            <label class="grow">Status <input name="statuses" placeholder="e.g. To Do, Selected for Development (empty = any open status)"></label>
+            <label class="grow">Issue type <input name="types" placeholder="e.g. Bug, Story (empty = any)"></label>
+          </div>
+          <div class="row">
+            <label class="grow">Assignee <input name="assignee" placeholder="account ID / username, currentUser() or unassigned (empty = anyone)"></label>
+            <label class="grow">Labels <input name="labels" placeholder="e.g. ai, claude (any of them; empty = any)"></label>
+          </div>
+          <label class="check"><input type="checkbox" name="onlyNew"> Only new tickets: tickets that already match when polling is switched on (or the filters change) are not started</label>
+          <div class="row">
+            <label class="grow">Run each ticket with <select name="workflowId" id="pollWorkflow"></select></label>
+          </div>
+          <label class="check"><input type="checkbox" name="updateStatus"> Update the ticket status as the agents work (and comment each step when "Post comments" is on). Leave a status empty to skip that step.</label>
+          <div class="row poll-status-map" id="pollStatusMap">
+            <label>Pipeline starts <input name="st_started" list="pollStatusList" placeholder="In Progress"></label>
+            <label>Development done <input name="st_devComplete" list="pollStatusList" placeholder="Dev Complete"></label>
+            <label>Testing starts <input name="st_testing" list="pollStatusList" placeholder="Test in Progress"></label>
+            <label>PR opened <input name="st_prOpened" list="pollStatusList" placeholder="PR Generated"></label>
+            <label>Pipeline finished <input name="st_finished" list="pollStatusList" placeholder="(not changed)"></label>
+            <datalist id="pollStatusList"></datalist>
+            <button type="button" class="ghost small" id="pollLoadStatuses">Load statuses from Jira</button>
+          </div>
+          <label class="check"><input type="checkbox" name="attachScreenshots"> Attach screenshots to tickets: QualityScout, AutoSentinel and the Tester upload their screenshots (original and marked copies) to the Jira ticket with a short comment.</label>
+          <label class="check"><input type="checkbox" name="postComments"> Post comments on tickets: agents (TaskPilot, TaskArchitect) may post clarification questions on the Jira ticket. When off, the text is shown in the chat only. A pipeline that stopped for clarification starts again when the ticket gets a new comment.</label>
+          <div class="field hidden"><span class="field-label" id="pollActionLabel">What should Claude do with each ticket?</span>
+            <div class="seg" id="pollAction" role="radiogroup" aria-labelledby="pollActionLabel"></div></div>
+          <div class="form-actions">
+            <button type="submit" class="primary">Save polling</button>
+            <button type="button" class="ghost" id="pollNow">Poll now</button>
+            <span class="muted small" id="pollMsg"></span>
+          </div>
+        </form>
+        <div id="pollStatus" class="poll-status"></div>
+      </div>
+        <div class="ps-pane hidden" id="prwCard" data-pspane="prs" role="tabpanel" aria-labelledby="psTab-prs"></div>
+      </div>
+    </section>
+
+    <!-- ===== Settings ===== -->
+    <section id="view-settings" class="view hidden">
+      <div class="settings"><div class="page-head"><div><h1 id="setH1">Settings</h1><p id="setSub" class="hidden"></p></div></div></div>
+      <!-- Project level: the picked project's settings only (the #projectSettings card is moved in here) -->
+      <div class="settings" id="projSettingsHost"></div>
+      <!-- Application settings -->
+      <div class="settings" id="appSettingsBox">
+      <div class="tabs set-tabs" role="tablist" aria-label="Application settings">
+        <button type="button" class="tab active" role="tab" data-settab="general" aria-selected="true">General</button>
+        <button type="button" class="tab" role="tab" data-settab="git" aria-selected="false">Git</button>
+        <button type="button" class="tab" role="tab" data-settab="setup" aria-selected="false">Project setup flow</button>
+        <button type="button" class="tab" role="tab" data-settab="tokens" aria-selected="false">Token optimization</button>
+        <button type="button" class="tab" role="tab" data-settab="security" aria-selected="false">Security</button>
+      </div>
+      <div class="card settings" data-setpane="git">
+        <div class="card-head"><h2>Git</h2></div>
+        <div id="appGitList" class="app-git-list"></div>
+      </div>
+      <div class="card settings" id="connCard">
+        <div class="card-head"><h2>Ticket connections</h2><button type="button" class="primary" id="newConnBtn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Add connection</button></div>
+        <div id="connList" class="conn-list"></div>
+      </div>
+      <div class="card settings" data-setpane="general">
+        <div class="card-head"><h2>Developer options</h2><span class="badge" id="devBadge">Off</span></div>
+        <label class="check"><input type="checkbox" id="devShowCommands"> Show the Claude commands</label>
+      </div>
+      <div class="card settings" data-setpane="security">
+        <div class="card-head"><h2>Security</h2><span class="badge waiting" id="secBadge">Encrypted</span></div>
+        <div id="securityInfo"></div>
+      </div>
+      <form id="settingsForm" class="settings">
+        <div class="card" data-setpane="general">
+          <h2>Multi-agent flow defaults</h2>
+          <fieldset class="flow-opts" id="flowDefaults"></fieldset>
+        </div>
+
+        <div class="card" data-setpane="setup">
+          <h2>Project setup flow (default)</h2>
+          <fieldset class="setup-flow" id="setupDefaults"></fieldset>
+        </div>
+
+        <div class="card tok-settings" id="tokSettings" data-setpane="tokens">
+          <h2><span aria-hidden="true">🪄</span> Token optimization</h2>
+          <div class="tok-unsupported hidden callout warn" id="tokUnsupported">This server does not report token settings yet. Update the server to use them.</div>
+          <div class="tok-list">
+            <div class="tok-row">
+              <label class="switch" title="Token-optimizer skill on/off"><input type="checkbox" name="tk_optimizer" aria-labelledby="tkOptTitle"><span></span></label>
+              <div class="grow">
+                <div class="tok-row-h"><b id="tkOptTitle">Token-optimizer skill</b><span class="badge src">every agent</span></div>
+                <p class="hint">Compact rules appended to every agent: search before reading, read only what the task needs, never re-read a file, batch tool calls, short final reports, no unrequested refactors. Separate from the framework skills.</p>
+              </div>
+            </div>
+            <div class="tok-row">
+              <span class="tok-row-ico" aria-hidden="true">🧭</span>
+              <div class="grow">
+                <div class="tok-row-h"><b>Prompt optimizer</b><span class="muted">turns a story into a planner-style plan with a compact prompt</span></div>
+                <div class="row">
+                  <label>New stories
+                    <select name="tk_interactive"><option value="review">Review the plan first</option><option value="off">Off: start as typed</option></select>
+                  </label>
+                  <label>Webhooks, polling, batches
+                    <select name="tk_automated"><option value="auto">Optimize automatically</option><option value="off">Off</option></select>
+                  </label>
+                  <label>Optimizer model
+                    <input name="tk_model" placeholder="haiku" list="modelList" autocomplete="off" spellcheck="false">
+                  </label>
+                </div>
+                <p class="hint">One short call with no tools and no repo access, before any agent starts. A small model is enough; every agent then reads the shorter prompt.</p>
+              </div>
+            </div>
+            <div class="tok-row">
+              <label class="switch" title="Economy mode on/off"><input type="checkbox" name="tk_economy" aria-labelledby="tkEcoTitle"><span></span></label>
+              <div class="grow">
+                <div class="tok-row-h"><b id="tkEcoTitle">Economy mode</b></div>
+                <p class="hint">Scouts, context writers, reviewer and security run at low effort (planner and tester at medium), on the light model if set. Developers always keep the chat's model.</p>
+                <div class="row tok-light">
+                  <label>Light model <span class="muted">(optional)</span><input name="tk_lightModel" placeholder="e.g. haiku" list="modelList" autocomplete="off" spellcheck="false"></label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sticky-save" id="setSave"><button class="primary" type="submit">Save settings</button></div>
+      </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Implement-ticket dialog -->
+  <!-- Deploy a chat (Deployments page targets) -->
+  <dialog id="deployDialog">
+    <form method="dialog" id="deployForm">
+      <h2>🚀 Deploy this chat</h2>
+      <p class="hint" id="dpdIntro"></p>
+      <div class="dpd-list" id="dpdList" role="radiogroup" aria-label="Deployment"></div>
+      <p class="hint" id="dpdNote"></p>
+      <div class="form-actions">
+        <button class="primary" value="go" id="dpdGo">Deploy</button>
+        <a class="ghost btn-link" href="#/deployments" id="dpdManage">Manage deployments</a>
+        <button class="ghost" value="cancel" formnovalidate>Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="ticketDialog">
+    <form method="dialog" id="ticketForm">
+      <h2 id="tdTitle"></h2>
+      <div id="tdDesc" class="td-desc md"></div>
+      <p class="hint" id="tdProject"></p>
+      <div class="field"><span class="field-label" id="ticketActionsLabel">What should Claude do?</span>
+          <div class="seg" id="ticketActions" role="radiogroup" aria-labelledby="ticketActionsLabel"></div>
+        <span class="hint action-hint" id="ticketActionHint"></span>
+      </div>
+      <div class="field wfpick-field"><span class="field-label" id="ticketWfLabel">Workflow for this ticket <span class="req">required</span></span>
+        <div class="wfpick" id="ticketWfPick" role="radiogroup" aria-labelledby="ticketWfLabel" aria-required="true"></div>
+      </div>
+      <label>Repository path <input name="repoPath" list="recentRepos" required></label>
+      <div class="row hidden" id="ticketModeRow" aria-hidden="true">
+        <label class="wfpick-mode">Mode <select name="mode"><option value="direct">Direct implementation</option><option value="workflow">Story-to-Code workflow</option><option value="flow">Multi-agent flow</option></select></label>
+        <label>Permissions <select name="permissionMode" class="perm-select"></select></label>
+      </div>
+      <fieldset class="flow-opts hidden"></fieldset>
+      <label>Extra notes for Claude <span class="muted">(optional)</span><textarea name="extra" rows="3"></textarea></label>
+      <label class="check opt-check"><input type="checkbox" name="optimizePrompt"> <b><span aria-hidden="true">🪄</span> Optimize prompt</b> <span class="muted">· clean up and compress the ticket text before the agents read it (one cheap call, fewer tokens for every agent)</span></label>
+      <div class="form-actions">
+        <button class="primary" value="go" id="tdGo">Start</button>
+        <button class="ghost" value="cancel" formnovalidate>Cancel</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="batchDialog" class="wide">
+    <form method="dialog" id="batchForm">
+      <h2 id="bdTitle">Start tickets</h2>
+      <p class="hint" id="bdIntro"></p>
+      <div class="bd-list" id="bdList"></div>
+      <div class="field"><span class="field-label" id="batchActionsLabel">What should Claude do on each ticket?</span>
+        <div class="seg" id="batchActions" role="radiogroup" aria-labelledby="batchActionsLabel"></div>
+        <span class="hint action-hint" id="batchActionHint"></span>
+      </div>
+      <div class="field wfpick-field"><span class="field-label" id="batchWfLabel">Workflow for these tickets <span class="req">required</span></span>
+        <div class="wfpick" id="batchWfPick" role="radiogroup" aria-labelledby="batchWfLabel" aria-required="true"></div>
+      </div>
+      <label>Repository path <input name="repoPath" list="recentRepos" required></label>
+      <div class="row hidden" id="batchModeRow" aria-hidden="true">
+        <label class="wfpick-mode">Mode per ticket <select name="mode"><option value="direct">Direct: one agent per ticket</option><option value="workflow">Story-to-Code workflow</option><option value="flow">Multi-agent flow: a sub-agent team per ticket</option></select></label>
+        <label>Permissions <select name="permissionMode" class="perm-select"></select></label>
+      </div>
+      <fieldset class="flow-opts hidden"></fieldset>
+      <div class="row">
+        <label>Tickets worked on at the same time
+          <select name="maxParallel" id="bdParallel"><option value="1">1 (one after another)</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select>
+        </label>
+        <div class="bd-load" id="bdLoad"></div>
+      </div>
+      <label>Extra notes for Claude, added to every ticket <span class="muted">(optional)</span><textarea name="extra" rows="2"></textarea></label>
+      <label class="check opt-check"><input type="checkbox" name="optimizePrompt"> <b><span aria-hidden="true">🪄</span> Optimize prompts</b> <span class="muted">· clean up and compress each ticket before its agents read it (one cheap call per ticket)</span></label>
+      <div class="form-actions">
+        <button class="primary" value="go" id="bdGo">Start</button>
+        <button class="ghost" value="cancel" formnovalidate>Cancel</button>
+        <span class="muted" id="bdStatus"></span>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="agentDialog" class="agent-dialog">
+    <form id="agentForm" method="dialog">
+      <h2 id="adTitle">New agent</h2>
+      <p class="hint" id="adIntro">Everything is filled in already. Change only what you want; the rest can stay as it is.</p>
+      <div class="ad-templates" id="adTemplates" aria-label="Start from"></div>
+      <div class="row">
+        <label class="grow">Name <input name="name" id="adName" maxlength="60" required placeholder="e.g. Documentation writer"></label>
+        <label class="ad-icon-field">Icon <input name="icon" id="adIcon" maxlength="4" placeholder="🤖"></label>
+      </div>
+      <div class="ad-emojis" id="adEmojis" role="group" aria-label="Pick an icon"></div>
+      <label><b>Which AI model?</b> <select id="adModel"></select>
+        <span class="hint" id="adModelHint">Haiku is fast and cheap, Sonnet is balanced, Opus is the most capable.</span></label>
+      <div class="ad-toggles ad-simple">
+        <label class="ad-q"><span class="sfb-switch"><input type="checkbox" id="adCanEdit"><span class="sfb-track" aria-hidden="true"></span></span><span><b>Can change code and files</b><small>On for builders (DevOrchestrator, GitPilot). Off for agents that only read, plan or review.</small></span></label>
+        <label class="ad-q"><span class="sfb-switch"><input type="checkbox" id="adCheck"><span class="sfb-track" aria-hidden="true"></span></span><span><b>Checks the work and sends it back when something is wrong</b><small>For reviewers and testers: they answer approved or changes needed.</small></span></label>
+      </div>
+      <!-- Simple questions + "More settings" of a project agent: filled by workflows.js (always prefilled) -->
+      <div id="adRunWrap" class="ad-run-wrap"></div>
+      <details class="ad-run" id="adInstrBox"><summary><b>Instructions</b> <span class="muted" id="adInstrSum">what the agent is told</span></summary>
+        <label class="sr-only" for="adInstructions">Instructions</label>
+        <textarea name="instructions" id="adInstructions" rows="14" maxlength="20000" class="ad-instructions" placeholder="Write in plain words, e.g. Update the README so it describes the new feature. Keep the existing style. Do not change code."></textarea>
+        <p class="hint" id="adInstrHint">Claude gets these instructions plus the ticket and what earlier agents handed over. <span id="adCount" class="muted"></span></p>
+      </details>
+      <label>Project <select id="adProject"></select>
+        <span class="hint">An agent of one project only runs in that project's chats. Every agent learns separately for each project: see <a href="#/memory" id="adMemoryLink">Memory</a>.</span></label>
+      <!-- Run options of a project agent (inputs, handoff fields, ticket, fixes, tools, limits): filled by workflows.js -->
+      <div id="adRunWrap" class="ad-run-wrap"></div>
+      <div class="ad-skills-wrap">
+        <div class="ad-skills-head"><b>Skills</b><span class="muted">Know-how this agent applies in every workflow</span><span class="spacer"></span><a href="#/skills" id="adManageSkills">Manage skills →</a></div>
+        <div class="ad-skills" id="adSkills" role="group" aria-label="Skills of this agent"></div>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="primary" value="save" id="adSave">Save agent</button>
+        <button type="button" class="ghost" id="adCancel">Cancel</button>
+        <span class="spacer"></span>
+        <button type="button" class="danger hidden" id="adDelete">Delete</button>
+      </div>
+    </form>
+  </dialog>
+
+
+  <!-- Project editor -->
+  <dialog id="projectDialog">
+    <form id="projectForm">
+      <h2 id="pdTitle">New project</h2>
+      <div class="row">
+        <label class="grow2">Name <input name="name" required maxlength="60" placeholder="Design Studio"></label>
+        <label>Colour <input name="color" type="color"></label>
+      </div>
+      <div class="pd-repo" id="pdRepo">
+        <div class="seg pd-repo-mode" role="radiogroup" aria-label="Repository">
+          <label class="seg-btn"><input type="radio" name="repoMode" value="existing" checked> Existing folder</label>
+          <label class="seg-btn"><input type="radio" name="repoMode" value="clone"> Clone a remote repository</label>
+          <label class="seg-btn"><input type="radio" name="repoMode" value="new"> Create a new repository</label>
+        </div>
+      </div>
+      <label>Repository path <input name="repoPath" list="recentRepos" required placeholder="C:\projects\my-app"></label>
+      <div class="row pd-repo-extra hidden" id="pdRepoExtra">
+        <label class="grow2"><span id="pdRemoteLabel">Remote URL</span> <input name="r_remote" placeholder="https://github.com/org/repo.git or git@host:org/repo.git"></label>
+        <label>Branch <input name="r_branch" placeholder="main" maxlength="100"></label>
+      </div>
+      <p class="hint" id="pdRepoHint"></p>
+      <div class="pd-repo-init hidden" id="pdRepoInit"><span>This folder is not a git repository yet.</span>
+        <input name="i_remote" placeholder="Remote URL (optional, empty repository)"> <input name="i_branch" placeholder="main" style="width:110px">
+        <button type="button" class="secondary small" id="pdRepoInitBtn">Initialise a git repository here</button></div>
+      <div class="row">
+        <label>Ticket source <span class="muted">(optional)</span>
+          <select name="connectionId" id="pdConn"></select>
+        </label>
+        <label class="grow2"><span id="pdScopeLabel">Space / project</span>
+          <input name="scope" id="pdScope" list="scopeOptions" autocomplete="off">
+          <datalist id="scopeOptions"></datalist>
+        </label>
+      </div>
+      <span class="hint" id="spaceHint"></span>
+      <div id="pdGit" class="pd-git hidden"></div>
+      <h3>Project knowledge</h3>
+      <label>Things Claude should always know about this application <span class="muted">(added to every prompt for this project)</span>
+        <textarea name="notes" id="pdNotes" rows="7" maxlength="12000" placeholder="What the application is for and who uses it&#10;Key business rules and terms&#10;What must never change or break&#10;Coding conventions, environments, people to ask"></textarea>
+      </label>
+      <div class="notes-bar"><button type="button" class="ghost small" id="pdNotesTemplate">Insert template</button><span class="muted" id="pdNotesCount"></span></div>
+      <div id="pdDb" class="pd-db hidden">
+        <h3>Sandbox database</h3>
+        <p class="hint">The one database every agent uses, read-only: the same connection for <b>checking</b> (KD.DbReader) and <b>testing</b> (KDBE). Saved in <code>project.config.json</code> → <code>"database"</code>; the password is stored encrypted and never shown again.</p>
+        <label>Connection string <span class="muted">(paste one to fill the fields below, or fill them in)</span>
+          <input name="db_conn" id="pdDbConn" autocomplete="off" spellcheck="false" placeholder="Server=172.18.177.203; Database=Kaushal_Darpan_Sandbox; User Id=…; Password=…; TrustServerCertificate=True;"></label>
+        <div class="row">
+          <label class="grow2">Server <input name="db_server" autocomplete="off" spellcheck="false" placeholder="172.18.177.203"></label>
+          <label class="grow2">Database <input name="db_database" autocomplete="off" spellcheck="false" placeholder="Kaushal_Darpan_Sandbox"></label>
+        </div>
+        <div class="row">
+          <label class="grow2">User <input name="db_user" autocomplete="off" spellcheck="false" placeholder="SQL login (empty = Windows login)"></label>
+          <label class="grow2">Password <input name="db_password" id="pdDbPassword" type="password" autocomplete="new-password" placeholder="password"></label>
+        </div>
+        <label class="check"><input type="checkbox" name="db_allowLive"> <b>Not production:</b> allow a database name that contains “Live” <span class="muted">(my own non-production copy; the production server 192.168.10.23 stays blocked)</span></label>
+        <div class="pd-db-bar">
+          <button type="button" class="secondary small" id="pdDbTest">Test connection</button>
+          <label class="check"><input type="checkbox" name="db_clearPassword"> Clear the saved password</label>
+          <span class="muted" id="pdDbState"></span>
+        </div>
+        <pre class="pd-db-out hidden" id="pdDbOut"></pre>
+        <h3>Test login</h3>
+        <p class="hint">The login the playwright-tester uses on the local app (AGENTOVIX starts KDBE + KDFE for each ticket, so no app URL is needed). Agents get it as environment variables only (<code>KD_TEST_USER</code>, <code>KD_TEST_PASSWORD</code>); the password is stored encrypted. Leave it empty and the tester takes a login from the sandbox database.</p>
+        <div class="row pd-tl-row">
+          <label class="grow2">User <input name="tl_user" id="pdTlUser" maxlength="128" autocomplete="off" spellcheck="false" placeholder="empty = take a login from the database"></label>
+          <label class="grow2">Password <input name="tl_password" id="pdTlPassword" type="password" maxlength="300" autocomplete="new-password" placeholder="Password"></label>
+        </div>
+        <div class="pd-db-bar">
+          <label class="check"><input type="checkbox" name="tl_clear" id="pdTlClear"> Remove the saved password</label>
+          <span class="muted" id="pdTlState"></span>
+        </div>
+      </div>
+      <!-- Defaults for new chats: not shown (the workflow decides how a chat runs); the fields stay so saving keeps the stored values -->
+      <div class="row hidden" id="pdChatDefaults" aria-hidden="true">
+        <label>Mode <select name="mode"><option value="direct">Direct implementation</option><option value="workflow">Story-to-Code workflow</option><option value="flow">Multi-agent flow</option></select></label>
+        <label>Permissions <select name="permissionMode" class="perm-select"></select></label>
+        <label>Model <input name="model" placeholder="default" list="modelList"></label>
+      </div>
+      <h3>Deployment</h3>
+      <div class="pd-deploy" id="pdDeploy"></div>
+      <div id="pdSetup">
+        <h3>Project setup</h3>
+        <label class="check"><input type="checkbox" name="s_run" checked> <b>Set up now:</b> run this project's setup flow</label>
+        <label class="check"><input type="checkbox" name="s_useDefault" checked> Use the default setup flow (Settings → Project setup flow)</label>
+        <fieldset class="setup-flow" id="pdSetupFlow"></fieldset>
+        <p class="hint setup-sub">Framework files are always updated to the latest version (the project's own skills are never touched). The context is written by the framework's <code>/ai-context-update</code> skill, split into parallel chunks.</p>
+      </div>
+      <h3>Webhook</h3>
+      <div id="pdWebhook">
+        <div class="copyfield"><input id="pdWebhookUrl" readonly><button type="button" class="ghost" id="pdCopyWebhook">Copy</button><button type="button" class="ghost" id="pdRotate">New token</button></div>
+        <p class="hint">POST <code>{"ticket_id": "PROJ-12"}</code> (the ticket is fetched from this project's ticket source; Jira, GitHub, GitLab and Azure DevOps webhook payloads work as-is) or <code>{"title": "…", "story": "…"}</code> to this URL to create a chat in this project. Keep it secret.</p>
+      </div>
+      <p class="hint hidden" id="pdWebhookNew">The webhook URL is created when you save the project.</p>
+      <div class="field hidden"><span class="field-label" id="pdWebhookActionsLabel">When a webhook arrives, the agent should…</span>
+          <div class="seg" id="pdWebhookActions" role="radiogroup" aria-labelledby="pdWebhookActionsLabel"></div>
+        <span class="hint action-hint" id="pdWebhookActionHint"></span>
+      </div>
+      <div class="row hidden" id="pdWebhookModeRow" aria-hidden="true">
+        <label>Webhook mode <select name="w_mode"><option value="direct">Direct implementation</option><option value="workflow">Story-to-Code workflow</option><option value="flow">Multi-agent flow</option></select></label>
+        <label>Webhook permissions <select name="w_permissionMode" class="perm-select"></select></label>
+      </div>
+      <label class="check"><input type="checkbox" name="w_autoStart"> Start webhook chats automatically (otherwise they wait as <b>pending</b>)</label>
+      <div class="form-actions">
+        <button class="primary" type="submit">Save project</button>
+        <button class="ghost" type="button" id="pdCancel">Cancel</button>
+        <span class="spacer"></span>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Ticket connection editor -->
+  <dialog id="folderDialog" class="wide folder-dialog">
+    <form method="dialog">
+      <h2>Choose a folder</h2>
+      <div class="fb-bar">
+        <button type="button" class="icon-btn" id="fbUp" title="Parent folder" aria-label="Parent folder"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+        <input id="fbPath" placeholder="Type or paste a path, then Enter" spellcheck="false" autocomplete="off">
+        <button type="button" class="ghost" id="fbGo">Go</button>
+      </div>
+      <div class="fb-crumbs" id="fbCrumbs"></div>
+      <div class="fb-body">
+        <aside class="fb-places" id="fbPlaces"></aside>
+        <div class="fb-list" id="fbList" role="listbox" aria-label="Sub-folders"></div>
+      </div>
+      <div class="fb-status" id="fbStatus"></div>
+      <div class="form-actions">
+        <label class="check"><input type="checkbox" id="fbHidden"> Show hidden folders</label>
+        <span class="spacer"></span>
+        <button class="ghost" value="cancel" formnovalidate>Cancel</button>
+        <button class="primary" value="ok" id="fbChoose">Use this folder</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="projectInfoDialog" class="wide">
+    <form method="dialog">
+      <h2 class="pi-title" id="piTitle"></h2>
+      <div id="piBody"></div>
+      <div class="form-actions"><button class="primary" value="close">Close</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="connDialog">
+    <form id="connForm">
+      <h2 id="cdTitle">Add ticket connection</h2>
+      <div class="row">
+        <label>Ticket system <select name="provider" id="cdProvider"></select></label>
+        <label class="grow2">Name <input name="name" maxlength="60" required placeholder="e.g. Company Jira"></label>
+      </div>
+      <label>Base URL <input name="baseUrl" id="cdBaseUrl" required><span class="hint" id="cdBaseHint"></span></label>
+      <div id="cdOptions"></div>
+      <h3>Authentication</h3>
+      <label>Method <select name="authType" id="cdAuthType"></select></label>
+      <p class="hint" id="cdAuthHint"></p>
+      <div id="cdAuthFields" class="auth-fields"></div>
+      <details id="cdTls" class="tls-box">
+        <summary>Certificate: company CA or HTTPS-inspecting proxy <span class="muted" id="cdTlsSum"></span></summary>
+        <p class="hint">Use this when the test says <b>unable to get local issuer certificate</b> or <b>self-signed certificate</b>. The app already trusts the certificates in the Windows store <span id="cdSysCa"></span>. If your server's CA is not there, export it from the browser (padlock → certificate → the top <i>root</i> certificate → export as Base-64 .cer) and paste or load it here. Certificate checking is never switched off.</p>
+        <div id="cdCaInfo" class="ca-info"></div>
+        <textarea id="cdCaPem" rows="4" spellcheck="false" placeholder="-----BEGIN CERTIFICATE-----&#10;…&#10;-----END CERTIFICATE-----"></textarea>
+        <div class="row tls-actions">
+          <label class="ghost small file-btn">Load .cer / .pem file<input type="file" id="cdCaFile" accept=".cer,.crt,.pem" hidden></label>
+          <button class="ghost small" type="button" id="cdReloadCa" title="Re-read the Windows certificate store, e.g. after installing your company root CA">Reload Windows certificates</button>
+        </div>
+      </details>
+      <div class="form-actions">
+        <button class="primary" type="submit">Save connection</button>
+        <button class="ghost" type="button" id="cdTest">Save &amp; test</button>
+        <button class="ghost" type="button" id="cdCancel">Cancel</button>
+        <span class="spacer"></span>
+        <button class="ghost danger-text" type="button" id="cdDelete">Delete</button>
+      </div>
+      <div id="cdStatus" class="muted"></div>
+    </form>
+  </dialog>
+
+  <div class="side-scrim" id="sideScrim"></div>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <script src="/diff.js"></script>
+  <script src="/git-ui.js"></script>
+  <script src="/flowcanvas.js"></script>
+  <script src="/flowbuilder.js"></script>
+  <script src="/app.js"></script>
+  <script src="/tokens.js"></script>
+  <script src="/workflows.js"></script>
+  <script src="/agents-page.js"></script>
+  <script src="/lucide.js"></script>
+  <script src="/icons.js"></script>
+  <script src="/deploy.js"></script>
+  <script src="/skills.js"></script>
+  <script src="/memory.js"></script>
+  <script src="/overview.js"></script>
+  <script src="/project-overview.js"></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+{
+  "version": 2,
+  "id": "wf_kd_triage_investigate",
+  "name": "KD-TriageAndInvestigate",
+  "description": "ticket-triage → code-investigator: classification, feasibility, root cause and steps of replication. No branch, no fix, no PR.",
+  "nodes": [
+    {
+      "id": "trigger",
+      "type": "trigger",
+      "x": 60,
+      "y": 200
+    },
+    {
+      "id": "triage",
+      "type": "agent",
+      "agent": "fw_agent-ticket-triage",
+      "x": 260,
+      "y": 200
+    },
+    {
+      "id": "invest",
+      "type": "agent",
+      "agent": "fw_agent-code-investigator",
+      "x": 460,
+      "y": 200
+    }
+  ],
+  "edges": [
+    {
+      "from": "trigger",
+      "to": "triage"
+    },
+    {
+      "from": "triage",
+      "to": "invest"
+    }
+  ],
+  "maxLoops": 0,
+  "parallel": 1,
+  "updatedAt": 1795392000000
+}

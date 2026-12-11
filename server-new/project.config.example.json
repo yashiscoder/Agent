@@ -1,0 +1,21 @@
+{
+  "name": "KD workspace",
+  "repoPath": "../KD",
+  "setupOnFirstStart": true,
+  "webhook": {
+    "workflow": "wf_kd_ticket_to_pr",
+    "autoStart": true,
+    "permissionMode": "acceptEdits",
+    "waitTimeoutSec": 1800,
+    "maxWaitSec": 7200
+  },
+  "database": {
+    "_comment": "The ONE sandbox database of the project, read-only. Every agent gets it as ConnectionStrings__DbConnection: KD.DbReader (checking) and KDBE (testing) both read it first, so checking and testing use the same connection. Read again on every agent turn (no restart). Give the password here, or the name of a server environment variable in passwordEnv (then leave password out). A *_Live database or a server in denyServers is refused.",
+    "server": "172.18.177.203",
+    "database": "Kaushal_Darpan_Sandbox",
+    "user": "sa",
+    "password": "<password>",
+    "passwordEnv": "",
+    "denyServers": ["192.168.10.23"]
+  }
+}

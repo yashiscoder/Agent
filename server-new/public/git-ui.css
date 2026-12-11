@@ -1,0 +1,46 @@
+/* Git per project (public/git-ui.js). Uses the app's design tokens from style.css, so dark mode follows them. */
+.gitui { border: 1px solid var(--border); border-radius: var(--radius); background: var(--panel); padding: 12px; margin: 12px 0; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.gitui-head { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+.gitui-head b { font-weight: 600; white-space: nowrap; }
+.gitui-status { font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; font-family: var(--mono); }
+.gitui-field { display: flex; flex-direction: column; gap: 3px; margin: 0; min-width: 0; font-size: 12.5px; font-weight: 550; color: var(--text-2); }
+.gitui-field input, .gitui-field select { width: 100%; font-family: var(--mono); font-size: 12.5px; }
+.gitui-field select { font-family: inherit; }
+.gitui-field small { font-weight: 400; font-size: 11.5px; line-height: 1.4; }
+.gitui-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 640px) { .gitui-grid { grid-template-columns: 1fr; } }
+.gitui-dim { opacity: .55; }
+.gitui-invalid, .gitui-invalid:focus { border-color: var(--danger) !important; }
+.gitui-field-msg { font-size: 11.5px; font-weight: 400; min-height: 0; }
+.gitui-field-msg:empty { display: none; }
+.gitui-field-msg.err, .gitui-msg.err, .gitui-issue.err, .gitui-checks li.fail .gitui-ico { color: var(--danger); }
+.gitui-field-msg.warn, .gitui-msg.warn, .gitui-issue.warn, .gitui-checks li.warn .gitui-ico { color: var(--warning); }
+.gitui-msg.ok, .gitui-checks li.ok .gitui-ico { color: var(--success); }
+.gitui-msg { font-size: 12.5px; white-space: pre-wrap; word-break: break-word; }
+.gitui-msg:empty, .gitui-result:empty, .gitui-issues:empty { display: none; }
+.gitui-issues { display: flex; flex-direction: column; gap: 2px; }
+.gitui-issue { font-size: 12px; line-height: 1.45; word-break: break-word; }
+.gitui-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.gitui-spacer { flex: 1; }
+.gitui-checks { list-style: none; margin: 0; padding: 8px 10px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--panel-2); display: flex; flex-direction: column; gap: 3px; font-size: 12.5px; }
+.gitui-checks li { display: flex; gap: 8px; align-items: baseline; }
+.gitui-checks small { color: var(--muted); word-break: break-word; }
+.gitui-ico { width: 14px; flex-shrink: 0; text-align: center; font-weight: 700; }
+.gitui-run { padding: 10px 12px; }
+.gitui-commit { display: flex; gap: 6px; align-items: center; }
+.gitui-commit-msg { flex: 1; min-width: 0; min-height: 30px; height: 30px; font-size: 12.5px; padding: 4px 10px; }
+.gitui-only { font-size: 12px; }
+.gitui-last { font-size: 11.5px; font-family: var(--mono); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gitui-branch { font-family: var(--mono); font-size: 12.5px; }
+
+.gitui-ws { border-top: 1px dashed var(--border); margin-top: 10px; padding-top: 10px; display: grid; gap: 8px; }
+.gitui-check { flex-direction: row; align-items: baseline; gap: 6px; display: flex; flex-wrap: wrap; }
+
+/* ---------- v3 aurora polish ---------- */
+.gitui { border-radius: var(--radius-lg); padding: 14px 16px; box-shadow: var(--shadow-sm); background: linear-gradient(180deg, var(--panel-2), var(--panel) 70px); }
+.gitui-head b { font-family: var(--font-display); }
+.gitui-status, .gitui-branch { color: var(--text-2); }
+.gitui-branch { display: inline-flex; align-items: center; padding: 0 8px; border-radius: 999px; background: var(--grad-brand-soft); border: 1px solid color-mix(in srgb, var(--accent) 25%, var(--border)); }
+.gitui-checks { border-radius: var(--radius); padding: 10px 12px; gap: 4px; }
+.gitui-commit-msg { border-radius: var(--radius-sm); }
+.gitui-ws { border-top-color: var(--border-strong); }

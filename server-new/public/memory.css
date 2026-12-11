@@ -1,0 +1,33 @@
+/* Memory page (public/memory.js): reuses the Deployments page layout (deploy.css) */
+.mem-proj { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 13px; font-weight: 600; }
+.mem-proj select { min-width: 180px; }
+.mem-add { display: flex; gap: 8px; align-items: flex-start; }
+.mem-add textarea { flex: 1; min-height: 44px; resize: vertical; }
+.mem-list { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.mem-note { border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; background: var(--panel); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; }
+.mem-note.pinned { border-color: var(--accent); background: var(--accent-soft); }
+.mem-text { font-size: 13.5px; line-height: 1.45; overflow-wrap: anywhere; }
+.mem-meta { font-size: 11.5px; grid-column: 1; }
+.mem-actions { grid-column: 2; grid-row: 1 / span 2; display: flex; gap: 4px; align-items: flex-start; }
+.mem-edit { grid-column: 1; width: 100%; }
+.mem-empty { border: 1px dashed var(--border); border-radius: 10px; padding: 14px 16px; margin-top: 14px; font-size: 13px; }
+.mem-empty p { margin: 0 0 4px; }
+.wf-badge.proj { background: var(--accent-soft); color: var(--accent); }
+@media (max-width: 640px) {
+  .mem-add { flex-direction: column; align-items: stretch; }
+  .mem-note { grid-template-columns: 1fr; }
+  .mem-actions { grid-column: 1; grid-row: auto; }
+}
+
+/* ---------- v3 aurora polish ---------- */
+.mem-add textarea { border-radius: var(--radius-lg); }
+.mem-note { position: relative; border-radius: var(--radius-lg); padding: 12px 14px; box-shadow: var(--shadow-sm);
+  transition: border-color .18s var(--ease), box-shadow .18s var(--ease), background .18s var(--ease); }
+.mem-note:hover { border-color: color-mix(in srgb, var(--accent) 30%, var(--border)); box-shadow: var(--shadow-md); }
+.mem-note.pinned { border-color: color-mix(in srgb, var(--accent) 50%, transparent); background: var(--grad-brand-soft), var(--panel); box-shadow: var(--shadow-md); }
+.mem-note.pinned::before { content: ""; position: absolute; left: -1px; top: 12px; bottom: 12px; width: 3px; border-radius: 3px; background: var(--grad-brand); }
+.mem-actions { opacity: .7; transition: opacity .18s var(--ease); }
+.mem-note:hover .mem-actions, .mem-note:focus-within .mem-actions { opacity: 1; }
+.mem-empty { border-radius: var(--radius-lg); border-color: var(--border-strong); background: var(--grad-brand-soft); padding: 16px 18px; }
+.wf-badge.proj { background: var(--grad-brand-soft); }
+@media (hover: none) { .mem-actions { opacity: 1; } }

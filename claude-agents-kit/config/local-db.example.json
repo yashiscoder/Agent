@@ -1,0 +1,9 @@
+{
+  "_comment": "Copy to config/local-db.json (git-ignored). The ONLY database agents may use, read-only. AGENTOVIX passes it to every agent as ConnectionStrings__DbConnection, read by KDBE and by DB/KD.DbTools (KD.DbReader), which also reads this file directly. denyServers: servers the tool always refuses.",
+  "server": "172.18.177.203",
+  "database": "Kaushal_Darpan_Sandbox",
+  "user": "sa",
+  "password": "<password>",
+  "denyServers": ["192.168.10.23"],
+  "connectionString": "Server=172.18.177.203; Database=Kaushal_Darpan_Sandbox; User Id=sa; Password=<password>; MultipleActiveResultSets=true;TrustServerCertificate=True;Max Pool Size=1000;"
+}

@@ -1,0 +1,41 @@
+{
+  "version": 2,
+  "id": "wf_kd_build_project_context",
+  "name": "KD-BuildProjectContext",
+  "description": "project-context writes docs/project-context/*.md (Frontier, KDBE, KDFE, KDMobile, DB), then db-mapper writes docs/db-mapping.md (the one-Read DB index). Run once after setup and when the workspace or DB schema changed a lot.",
+  "nodes": [
+    {
+      "id": "trigger",
+      "type": "trigger",
+      "x": 60,
+      "y": 200
+    },
+    {
+      "id": "ctx",
+      "type": "agent",
+      "agent": "fw_agent-project-context",
+      "x": 260,
+      "y": 200
+    },
+    {
+      "id": "dbmap",
+      "type": "agent",
+      "agent": "fw_agent-db-mapper",
+      "x": 460,
+      "y": 200
+    }
+  ],
+  "edges": [
+    {
+      "from": "trigger",
+      "to": "ctx"
+    },
+    {
+      "from": "ctx",
+      "to": "dbmap"
+    }
+  ],
+  "maxLoops": 0,
+  "parallel": 1,
+  "updatedAt": 1795392000000
+}

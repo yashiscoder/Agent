@@ -1,0 +1,16 @@
+{
+  "name": "agentovix-dotnet",
+  "version": "0.1.0",
+  "description": "AGENTOVIX .NET: one .NET workspace, webhook-driven, with the claude-agents-kit agent team",
+  "private": true,
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "playwright-core": "^1.55.0"
+  }
+}

@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    KD.DbApply: ADDITIVE database changes for one ticket, on the project's approved database only.
+    Existing objects and data are never touched: changed SPs and tables become NEW copies named
+    <name>_<yyyyMMddHHmm>_Grievance<ticket> (see ChangeGuard.cs). Shares the connection rules of KD.DbReader.
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <RollForward>Major</RollForward>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>KD.DbApply</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="5.2.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- One connection rule set for both tools: the sandbox sources, the denied servers, the approved database. -->
+    <Compile Include="..\KD.DbReader\DbConfig.cs" Link="Shared\DbConfig.cs" />
+    <Compile Include="..\KD.DbReader\ReadOnlyGuard.cs" Link="Shared\ReadOnlyGuard.cs" />
+  </ItemGroup>
+
+</Project>

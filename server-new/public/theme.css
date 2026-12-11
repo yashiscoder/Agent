@@ -1,0 +1,113 @@
+/* AGENTOVIX: theme layer (loaded last, after every other stylesheet).
+   Modern, calm look: neutral slate surfaces, crisp 1px borders, one confident cyan → blue accent, soft shadows instead of
+   glows, flatter backgrounds, Geist for headings. Works by redefining the shared tokens from style.css, so every page
+   follows; the few rules below only polish shared components. Light and dark follow the system setting, like the rest. */
+
+/* Fonts are self-hosted (public/fonts, SIL Open Font License: fonts/OFL.txt). The app's security policy allows no
+   external stylesheets or fonts, and this way it also works offline. */
+@font-face { font-family: Geist; src: url("/fonts/Geist-Variable.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Geist Mono"; src: url("/fonts/GeistMono-Variable.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+
+:root {
+  /* surfaces + text */
+  --bg: #f6f7f9; --panel: #ffffff; --panel-2: #f9fafb; --panel-3: #f1f3f6; --side: #fbfcfd;
+  --text: #0d1321; --text-2: #344054; --muted: #667085; --faint: #98a2b3;
+  --border: #e4e7ec; --border-strong: #d0d5dd;
+  /* brand: cyan → blue (white text passes AA on every stop) */
+  --accent: #0e7490; --accent-hover: #155e75; --accent-soft: #ecfeff; --accent-text: #ffffff; --ring: rgba(8, 145, 178, .25);
+  --accent-2: #0369a1; --accent-3: #1d4ed8;
+  --grad-brand: linear-gradient(135deg, #0e7490 0%, #0369a1 55%, #1d4ed8 100%);
+  --grad-brand-hover: linear-gradient(135deg, #155e75 0%, #075985 55%, #1e40af 100%);
+  --grad-brand-soft: linear-gradient(135deg, rgba(8, 145, 178, .10) 0%, rgba(3, 105, 161, .07) 60%, rgba(29, 78, 216, .06) 100%);
+  --grad-page: radial-gradient(1100px 560px at -8% -12%, rgba(8, 145, 178, .14), transparent 62%),
+    radial-gradient(900px 520px at 108% -8%, rgba(29, 78, 216, .11), transparent 60%),
+    radial-gradient(900px 600px at 50% 120%, rgba(3, 105, 161, .07), transparent 65%), #f6f7f9;
+  --grad-side: linear-gradient(180deg, #ffffff 0%, #f2f8fb 100%);
+  --grad-text: linear-gradient(90deg, #0e7490, #1d4ed8);
+  --glass: rgba(255, 255, 255, .86); --glass-border: rgba(13, 19, 33, .06); --blur: saturate(140%) blur(12px);
+  /* status colors keep their meaning; violet stays violet (renamed files, etc.) */
+  --info: #1d4ed8; --info-soft: #eff6ff; --violet: #7c3aed; --violet-soft: #f5f3ff;
+  --log-bg: #fcfcfd; --log-border: #e4e7ec; --log-text: #1d2433; --log-strong: #0d1321; --log-line: #eef0f3; --log-sub: #f5f6f8;
+  --tool: #0e7490;
+  /* depth: soft, neutral shadows (no colored glow) */
+  --shadow-sm: 0 1px 2px rgba(16, 24, 40, .05);
+  --shadow-md: 0 1px 2px rgba(16, 24, 40, .04), 0 8px 24px -12px rgba(16, 24, 40, .14);
+  --shadow-lg: 0 24px 60px -18px rgba(16, 24, 40, .28);
+  --shadow-glow: 0 8px 22px -8px rgba(8, 145, 178, .55), 0 2px 6px -2px rgba(29, 78, 216, .30);
+  --radius-sm: 8px; --radius: 10px; --radius-lg: 12px; --radius-xl: 16px;
+  --font: Geist, "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-display: Geist, Inter, "Segoe UI", system-ui, sans-serif;
+  --mono: "Geist Mono", "JetBrains Mono", "Cascadia Code", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b0e14; --panel: #121722; --panel-2: #161c28; --panel-3: #1d2432; --side: #0e121a;
+    --text: #ecf0f6; --text-2: #c5cdd9; --muted: #8a94a6; --faint: #5b6577;
+    --border: #232b39; --border-strong: #2f3949;
+    --accent: #22d3ee; --accent-hover: #67e8f9; --accent-soft: rgba(34, 211, 238, .12); --accent-text: #ffffff; --ring: rgba(34, 211, 238, .32);
+    --accent-2: #38bdf8; --accent-3: #60a5fa;
+    --grad-brand: linear-gradient(135deg, #0e7490 0%, #0369a1 55%, #1d4ed8 100%);
+    --grad-brand-hover: linear-gradient(135deg, #0891b2 0%, #0284c7 55%, #2563eb 100%);
+    --grad-brand-soft: linear-gradient(135deg, rgba(34, 211, 238, .13) 0%, rgba(56, 189, 248, .09) 60%, rgba(96, 165, 250, .08) 100%);
+    --grad-page: radial-gradient(1100px 560px at -8% -12%, rgba(34, 211, 238, .16), transparent 62%),
+      radial-gradient(900px 520px at 108% -8%, rgba(96, 165, 250, .13), transparent 60%),
+      radial-gradient(900px 600px at 50% 120%, rgba(56, 189, 248, .07), transparent 65%), #0b0e14;
+    --grad-side: linear-gradient(180deg, #111724 0%, #0c1019 100%);
+    --grad-text: linear-gradient(90deg, #67e8f9, #93c5fd);
+    --glass: rgba(18, 23, 34, .86); --glass-border: rgba(255, 255, 255, .06);
+    --info: #60a5fa; --info-soft: rgba(96, 165, 250, .13); --violet: #c4b5fd; --violet-soft: rgba(196, 181, 253, .13);
+    --log-bg: #0d1118; --log-border: #222a37; --log-text: #d3dae5; --log-strong: #f4f7fb; --log-line: #1a212d; --log-sub: #111620;
+    --tool: #67e8f9;
+    --shadow-sm: none;
+    --shadow-md: 0 0 0 1px rgba(255, 255, 255, .03), 0 8px 24px -12px rgba(0, 0, 0, .7);
+    --shadow-lg: 0 24px 64px -16px rgba(0, 0, 0, .8);
+    --shadow-glow: 0 8px 26px -8px rgba(34, 211, 238, .45), 0 2px 8px -2px rgba(96, 165, 250, .30);
+  }
+}
+
+/* ---------- typography ---------- */
+h1, h2, h3, .brand-name { font-family: var(--font-display); letter-spacing: -.02em; }
+.page-head h1 { font-weight: 650; letter-spacing: -.025em; }
+.page-head p { color: var(--muted); max-width: 78ch; }
+
+/* ---------- brand ---------- */
+.logo { width: 34px; height: 34px; border-radius: 10px; background: var(--grad-brand); box-shadow: var(--shadow-glow); }
+.logo .mark path { stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+.brand-name { display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 15px; }
+.brand-name .ai-pill { font-family: var(--font); font-size: 10px; font-weight: 700; letter-spacing: .04em; padding: 1px 6px; border-radius: 999px;
+  color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 25%, transparent); }
+
+/* ---------- navigation rail: quieter, one clear active state ---------- */
+.rail a { border-radius: 10px; }
+.rail a.active { color: var(--accent); background: var(--accent-soft); box-shadow: none; }
+.rail a.active::before { background: var(--grad-brand); }
+
+/* ---------- surfaces ---------- */
+.card, .dp-main.card, .wf-main.card { border: 1px solid var(--border); box-shadow: var(--shadow-sm); }
+.sidebar { background: var(--side); }
+
+/* ---------- controls: consistent height, crisp focus ring ---------- */
+button, input, select, textarea { transition: border-color .15s var(--ease), box-shadow .15s var(--ease), background-color .15s var(--ease); }
+input:not([type=checkbox]):not([type=radio]):not([type=range]), select, textarea { border-radius: var(--radius-sm); }
+input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible, a:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--ring); }
+
+/* ---------- gradient accents ---------- */
+/* page titles and the brand name in the cyan → blue gradient */
+.page-head h1, .brand-name > :first-child, .brand-name { background: var(--grad-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.brand-name .ai-pill { -webkit-text-fill-color: #fff; color: #fff; background: var(--grad-brand); box-shadow: var(--shadow-glow); }
+/* cards: a soft top-to-bottom sheen and a thin gradient line along the top edge */
+.card { background: linear-gradient(180deg, var(--panel) 0%, var(--panel-2) 100%); position: relative; }
+.card:not(.project-card)::before { content: ""; position: absolute; left: 16px; right: 16px; top: 0; height: 2px; border-radius: 0 0 2px 2px; background: var(--grad-brand); opacity: .55; pointer-events: none; }
+/* navigation: gradient fill for the active page */
+.rail a.active { background: var(--grad-brand-soft); }
+.rail a.active .ico { color: var(--accent); }
+/* primary buttons lift with a gradient glow */
+button.primary { background-size: 140% 140%; background-position: 0% 50%; transition: background-position .4s var(--ease), box-shadow .2s var(--ease), transform .15s var(--ease); }
+button.primary:hover:not(:disabled) { background-position: 100% 50%; }
+/* "needs your input" banner and the popup's header in the brand gradient */
+.needs-banner { background: linear-gradient(90deg, var(--amber-soft), color-mix(in srgb, var(--accent-soft) 70%, transparent)); }
+.am-panel { background: linear-gradient(180deg, color-mix(in srgb, var(--accent-soft) 55%, var(--panel)) 0%, var(--panel) 28%); }
+@media (prefers-reduced-motion: reduce) { button.primary { transition: none; } }
+
+/* ---------- scrollbars ---------- */
+* { scrollbar-color: color-mix(in srgb, var(--muted) 35%, transparent) transparent; }

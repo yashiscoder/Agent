@@ -1,0 +1,23 @@
+{
+  "_comment": "Local masking config for playwright-tester. Git-ignored. Selectors adjusted to this app's actual field names.",
+  "masks": [
+    "#txtUserID",
+    "#txtPassword",
+    "input[name='txtUserID']",
+    "input[name='txtPassword']",
+    "#Name",
+    "#MobileNumber",
+    "#WhatsAppNumber",
+    "#SSOID",
+    "#EmployeeID",
+    "#Mailpersonal",
+    "#Address",
+    "#Pincode"
+  ],
+  "redactions": [
+    { "pattern": "[\\w.+-]+@[\\w-]+\\.[\\w.]{2,}", "token": "[EMAIL]" },
+    { "pattern": "\\+?\\d[\\d\\s()-]{7,}\\d", "token": "[PHONE]" },
+    { "pattern": "\\b\\d{3}-\\d{2}-\\d{4}\\b", "token": "[ID]" }
+  ],
+  "sanitize": { "stripHeaders": ["Authorization", "Cookie", "Set-Cookie", "X-API-Key"] }
+}

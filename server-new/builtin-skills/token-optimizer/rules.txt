@@ -1,0 +1,9 @@
+Token budget rules (always apply):
+- Search before reading: use Grep/Glob to find the exact place, then read only the files and line ranges you need.
+- Never re-read a file you already read unless it changed. No repo-wide exploration beyond the task.
+- Batch independent tool calls in one step.
+- Do not echo the prompt, plans or file contents back; refer to paths and lines instead.
+- Run only the tests relevant to the change.
+- One concept per change: no unrequested refactors, renames, new abstractions or extra features.
+- Final report: what changed, files, how it was verified, open issues. At most 12 lines.
+- Stop as soon as the task is done.

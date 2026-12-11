@@ -1,0 +1,85 @@
+{
+  "version": 2,
+  "id": "wf_kd_ticket_to_pr",
+  "name": "KD-TicketToPR",
+  "description": "ticket-triage → code-investigator → code-developer → playwright-tester (Test-Fail goes back to code-developer) → pr-teams-notify. Turbo: runs unattended end to end (the Approval step is skipped).",
+  "nodes": [
+    {
+      "id": "trigger",
+      "type": "trigger",
+      "x": 60,
+      "y": 200
+    },
+    {
+      "id": "triage",
+      "type": "agent",
+      "agent": "fw_agent-ticket-triage",
+      "x": 260,
+      "y": 200
+    },
+    {
+      "id": "invest",
+      "type": "agent",
+      "agent": "fw_agent-code-investigator",
+      "x": 460,
+      "y": 200
+    },
+    {
+      "id": "dev",
+      "type": "agent",
+      "agent": "fw_agent-code-developer",
+      "x": 660,
+      "y": 200
+    },
+    {
+      "id": "test",
+      "type": "agent",
+      "agent": "fw_agent-playwright-tester",
+      "x": 860,
+      "y": 200
+    },
+    {
+      "id": "ok",
+      "type": "approval",
+      "x": 1060,
+      "y": 200
+    },
+    {
+      "id": "pr",
+      "type": "agent",
+      "agent": "fw_agent-pr-teams-notify",
+      "x": 1260,
+      "y": 200
+    }
+  ],
+  "edges": [
+    {
+      "from": "trigger",
+      "to": "triage"
+    },
+    {
+      "from": "triage",
+      "to": "invest"
+    },
+    {
+      "from": "invest",
+      "to": "dev"
+    },
+    {
+      "from": "dev",
+      "to": "test"
+    },
+    {
+      "from": "test",
+      "to": "ok"
+    },
+    {
+      "from": "ok",
+      "to": "pr"
+    }
+  ],
+  "maxLoops": 2,
+  "parallel": 1,
+  "updatedAt": 1795392000000,
+  "turbo": true
+}

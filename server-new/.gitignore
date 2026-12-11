@@ -1,0 +1,6 @@
+# Local state: Assembla credentials, webhook token, chat logs
+data/
+runs/
+worktrees/
+node_modules/
+project.config.json

@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    KD.DbReader: READ-ONLY access to the sandbox database for people and agents.
+    Connects exactly like KDBE (Kaushal_Darpan.Infra/DBContext.cs): Microsoft.Data.SqlClient 5.2.1 and the connection
+    string "ConnectionStrings:DbConnection". Nothing else (sqlcmd, SSMS, ODBC tools) has to be installed: only the .NET SDK
+    that KDBE needs anyway.
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <!-- Runs on a newer .NET runtime when only that one is installed. -->
+    <RollForward>Major</RollForward>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>KD.DbReader</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Same package and version as KDBE (Kaushal_Darpan.Infra.csproj). -->
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="5.2.1" />
+  </ItemGroup>
+
+</Project>
